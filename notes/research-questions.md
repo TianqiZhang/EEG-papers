@@ -1,0 +1,34 @@
+# 研究问题与证据边界
+
+这些主题是从公开论文之间的关系提炼的阅读笔记。论文结果、解释和待验证问题明确区分；不记录未发表内部实验、私人对话原文或未公开知识产权。
+
+## 1. 预训练是否真的降低适配成本？
+- [EEG-Arena](https://arxiv.org/abs/2609.32743) 对比同一架构的预训练与随机初始化，回答预训练本身的贡献。关注 Protocol II 的不同标注预算。
+- [EEG-FM-Compass](https://doi.org/10.1093/nsr/nwag466) 更直接研究跨被试与少样本场景，轻量专用模型仍是必要比较对象。两项证据并不矛盾：是否优于同架构从头训练，不等于是否优于不同架构专用模型。
+- 阅读问题：分别比较冻结特征、轻量适配器和全量微调；以真实校准时间、标注量、GPU 时间和最终性能衡量成本。明确预训练数据是否与测试来源重叠。
+
+## 2. EEG 的空间、频率和读出
+- [Probing Spatial and Spectral Grounding](https://arxiv.org/abs/2610.29367) 通过空间/频谱扰动研究表征。分类实验的线性读出评价不能直接等同于全量微调的能力。非线性读出可能揭示线性不可分的信息，但也可能自行学习任务特征。
+- [SeeEEG](https://arxiv.org/abs/2611.17031) 以冻结 DINOv3 加任务可训练的显示前端与分类头，论文中八项平衡准确率领先冻结 EEG 基模；不足以证明固定视图的零样本迁移或所有微调协议更优。关注参考方式、视觉 patch 与时间/导联对齐。
+- [REVE](https://arxiv.org/abs/2510.21585)、[LUNA](https://arxiv.org/abs/2510.22257)、[SPERA](https://arxiv.org/abs/2610.10571)：分别关注空间坐标编码、异构布局及几何频谱先验。
+- 阅读问题：空间身份、参考电极和幅值信息应如何保留？固定映射、可训练适配器、冻结/微调应独立比较。
+
+## 3. 数据规模、数据效率与模型规模
+- [LaBraM at Scale](https://arxiv.org/abs/2611.03165)：重点阅读 Figure 9 / Data Fraction 与各模型规模对比。数据池总时长与数据集构成同时变化的比较，不能视为只改变数据量的因果实验；固定数据池抽样更接近受控比较。
+- [EEG-DLite](https://arxiv.org/abs/2512.12210)：数据蒸馏提供效率研究入口。需监控难例、稀有任务和来源的覆盖。
+- 阅读问题：报告独立被试、来源、有效时长、重复和质量控制；不能以总小时数替代多样性。比较相同训练预算下的数据选择。
+
+## 4. 表征目标与动态建模
+- [LaBraM](https://arxiv.org/abs/2405.18765)、[EEG2Rep](https://arxiv.org/abs/2402.17772)、[EEGPT](https://proceedings.neurips.cc/paper_files/paper/2024/hash/4540d267eeec4e5dbd9dae9448f0b739-Abstract-Conference.html)、[EEG-JEPA](https://arxiv.org/abs/2608.00114) 是离散目标与潜在预测路线的对照入口。
+- [ODEBrain](https://proceedings.iclr.cc/paper_files/paper/2026/hash/aebec8058f23a445353c83ede0e1ec48-Abstract-Conference.html) 从连续时间动态图建模脑状态；不能将特定疾病任务的结果外推为通用 EEG 状态预测。
+- [H-Net](https://arxiv.org/abs/2507.07955) 与 [SplitJEPA](https://arxiv.org/abs/2610.12349) 为跨领域方法。关注固定与动态分块、表征因子分解的对照，而非把跨领域性能直接外推到 EEG。
+- 阅读问题：目标预测波形、离散符号还是潜变量？改变信息粒度能否在相同实际计算量下提升跨来源下游表现？
+
+## 5. EEG 与语言
+- [NeuroLM](https://arxiv.org/abs/2409.00101)、[EEG-CLIP](https://pmc.ncbi.nlm.nih.gov/articles/PMC12417489/)、[CerebraGloss](https://openreview.net/pdf?id=Xi1jkajWi9) 分别提供量化语言模型、文本对比学习、临床图像视觉语言模型路线。语言表现与 EEG 表征的通用性是两个不同问题。
+- 阅读问题：先验证原始 EEG 编码器不依赖语言后端的迁移表现，再评价跨模态对齐；明确标签、提示和任务文本是否泄漏目标。
+
+## 6. 数据质量与可复现性
+- [EEGDash](https://arxiv.org/abs/2606.16041) 提供数据索引与标准接口；原始物理单位、电极身份、空间坐标、参考方式仍需按来源验证。
+- [Euclidean Alignment](https://arxiv.org/abs/1808.05464) 可作跨被试/设备对齐比较；持出域是否参与统计估计必须写清。
+- 阅读问题：数据质量状态与训练切片策略分开；清晰记录滤波、采样率、参考、幅值单位和异常标记；报告泄漏控制。
