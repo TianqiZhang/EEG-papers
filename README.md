@@ -4,6 +4,7 @@
 
 **更新：2026-12-01。** 初始索引收录于 2026-11-30。 历史对话仍在分批回溯，未完成全量覆盖；条目按原始论文或正式发表入口去重。年份带 `/` 表示预印本与发表时间可能不同，未确认发表状态的以链接版本为准。
 
+- [给研究 Agent 的入口与阅读规则](AGENTS.md)
 - [主题研究笔记](notes/research-questions.md)
 - [核心问题：EEG 专用预训练的独特价值](notes/domain-pretraining.md)
 - [维护规范与回溯队列](MAINTENANCE.md)
@@ -69,7 +70,7 @@
 
 | 论文 | 年份 | 讨论关注点 |
 |---|---|---|
-| [Promises & Perils of EEG Foundation Models: On the Role of Pretraining](https://arxiv.org/html/2611.37346v1) | 2026 | 对照随机权重、经典特征、频谱替代信号及监督目标；诊断预训练目标与下游任务错配。 |
+| [Promises & Perils of EEG Foundation Models: On the Role of Pretraining](https://arxiv.org/html/2611.37346v1) | 2026 | 对照随机权重、经典特征、频谱替代信号及监督目标；诊断预训练目标与下游任务错配。[深读笔记](papers/2611.37346-promises-perils.md) |
 | [Controlled Evaluation of EEG Foundation Models](https://arxiv.org/abs/2610.32067) | 2026 | 随机初始化、频带功率及验证集选择的 probe。 |
 | [What Do EEG Foundation Models Capture from Human Brain Signals?](https://arxiv.org/abs/2605.11410) | 2026 | 表征实际包含的信息及潜在混杂。 |
 | [Probing Spatial and Spectral Grounding in EEG Foundation Models](https://arxiv.org/abs/2610.29367) | 2026 | 空间与频谱干预；分类实验的线性读出限制。 |
