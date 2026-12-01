@@ -49,7 +49,9 @@
 | [CLEF](https://arxiv.org/abs/2605.10817) | 2026 | 全程 EEG 频谱与临床报告/电子病历对齐。 |
 | [MORGOTH](https://doi.org/10.1016/j.landig.2026.101039) | 2026 | 多中心临床 EEG 解读，不能外推为消费场景性能。 |
 
-## 评测与缩放
+## 基准评测与规模扩展
+
+回答模型在怎样的协议下有效，以及扩大模型和数据能带来多少收益。
 
 | 论文 | 年份 | 讨论关注点 |
 |---|---|---|
@@ -58,15 +60,29 @@
 | [EEG-FM-Bench](https://proceedings.mlr.press/v306/xiong26f.html) | 2026 | 系统评测与诊断；读出与训练协议。 |
 | [NeuralBench](https://arxiv.org/abs/2605.08495) | 2026 | 跨神经数据任务统一评测；模型比较依赖协议。 |
 | [LaBraM at Scale](https://arxiv.org/abs/2611.03165) | 2026 | 扩展模型和数据；数据组成、下游收益饱和及冻结/微调差异。 |
+| [EEG foundation models: a critical review of current progress and future directions](https://arxiv.org/abs/2507.11783) | 2025/26 | 评测异质性与通用性证据边界。 |
+| [NeuroAtlas](https://arxiv.org/html/2605.14698) | 2026 | 冻结 EEG、通用时序编码器与专用模型的临床/BCI 比较及混杂控制。 |
+
+## 机制诊断：预训练究竟学到了什么？
+
+这里收录能够改变研究判断的工作，而不只看模型分数。重点区分预训练增益、可读性、信号结构、身份捷径和目标错配。相互关联的结论见[专用预训练的证据地图](notes/domain-pretraining.md)及[表征目标与动态建模](notes/research-questions.md#4-表征目标与动态建模)。
+
+| 论文 | 年份 | 讨论关注点 |
+|---|---|---|
 | [Promises & Perils of EEG Foundation Models: On the Role of Pretraining](https://arxiv.org/html/2611.37346v1) | 2026 | 对照随机权重、经典特征、频谱替代信号及监督目标；诊断预训练目标与下游任务错配。 |
 | [Controlled Evaluation of EEG Foundation Models](https://arxiv.org/abs/2610.32067) | 2026 | 随机初始化、频带功率及验证集选择的 probe。 |
 | [What Do EEG Foundation Models Capture from Human Brain Signals?](https://arxiv.org/abs/2605.11410) | 2026 | 表征实际包含的信息及潜在混杂。 |
 | [Probing Spatial and Spectral Grounding in EEG Foundation Models](https://arxiv.org/abs/2610.29367) | 2026 | 空间与频谱干预；分类实验的线性读出限制。 |
-| [EEG foundation models: a critical review of current progress and future directions](https://arxiv.org/abs/2507.11783) | 2025/26 | 评测异质性与通用性证据边界。 |
-| [NeuroAtlas](https://arxiv.org/html/2605.14698) | 2026 | 冻结 EEG、通用时序编码器与专用模型的临床/BCI 比较及混杂控制。 |
 | [The Identity Trap](https://arxiv.org/abs/2606.06647) | 2026 | 被试身份捷径及 1/f 成分诊断。 |
 | [Negative-Control Protocol](https://arxiv.org/abs/2607.24519) | 2026 | 数据集身份、随机初始化与外部队列压力测试。 |
 | [EEG-FM-Audit](https://arxiv.org/abs/2605.26910) | 2026 | 公平调参、范式消融及生理探针。 |
+
+## 适配与实际任务验证
+
+关注基础模型在实际任务中的价值、适配代价，以及不能从单一任务外推的结论。
+
+| 论文 | 年份 | 讨论关注点 |
+|---|---|---|
 | [EEG Decoding in Context](https://arxiv.org/html/2611.31171v1) | 2026 | 冻结上下文预测器利用有标签支持集；无需调参不等于无需标签。 |
 | [ICU burst-suppression detection](https://arxiv.org/abs/2606.20074) | 2026 | 临床事件检测中的预训练模型正向例证；全量微调与冻结差异。 |
 
@@ -105,6 +121,7 @@
 ## 阅读路径
 
 - **核心路线**：EEGNet / Conformer → LaBraM → EEGPT → REVE → EEG-Arena → LaBraM at Scale → Compass。掌握模型、数据和评价三条主线。
-- **检验预训练价值**：NeuroAtlas → Promises & Perils → Controlled Evaluation → Identity Trap / Negative-Control Protocol → ICU burst-suppression detection。不能只读支持基模的工作。
+- **理解基模为什么有效或失效**：Promises & Perils → Controlled Evaluation → Probing Spatial and Spectral Grounding → Identity Trap / Negative-Control Protocol。围绕预训练目标、表征、读出和混杂组织证据。
+- **判断实际收益**：NeuroAtlas → EEG Decoding in Context → ICU burst-suppression detection。对比适配预算、强基线及真实任务的正反证据。
 - **构建异构输入**：REVE → LUNA → CSBrain → BrainOmni → FoME / BrainWave。区分空间拓扑、传感器与信号模态。
 - **探索性路线**：SeeEEG → NeuroAtlas → Mantis；再参考 H-Net、I-JEPA、data2vec、SplitJEPA。比较问题和证据，不把跨领域类比当成结论。
