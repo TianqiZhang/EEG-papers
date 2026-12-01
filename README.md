@@ -58,6 +58,7 @@
 | [EEG-FM-Bench](https://proceedings.mlr.press/v306/xiong26f.html) | 2026 | 系统评测与诊断；读出与训练协议。 |
 | [NeuralBench](https://arxiv.org/abs/2605.08495) | 2026 | 跨神经数据任务统一评测；模型比较依赖协议。 |
 | [LaBraM at Scale](https://arxiv.org/abs/2611.03165) | 2026 | 扩展模型和数据；数据组成、下游收益饱和及冻结/微调差异。 |
+| [Promises & Perils of EEG Foundation Models: On the Role of Pretraining](https://arxiv.org/html/2611.37346v1) | 2026 | 对照随机权重、经典特征、频谱替代信号及监督目标；诊断预训练目标与下游任务错配。 |
 | [Controlled Evaluation of EEG Foundation Models](https://arxiv.org/abs/2610.32067) | 2026 | 随机初始化、频带功率及验证集选择的 probe。 |
 | [What Do EEG Foundation Models Capture from Human Brain Signals?](https://arxiv.org/abs/2605.11410) | 2026 | 表征实际包含的信息及潜在混杂。 |
 | [Probing Spatial and Spectral Grounding in EEG Foundation Models](https://arxiv.org/abs/2610.29367) | 2026 | 空间与频谱干预；分类实验的线性读出限制。 |
@@ -104,6 +105,6 @@
 ## 阅读路径
 
 - **核心路线**：EEGNet / Conformer → LaBraM → EEGPT → REVE → EEG-Arena → LaBraM at Scale → Compass。掌握模型、数据和评价三条主线。
-- **检验预训练价值**：NeuroAtlas → Controlled Evaluation → Identity Trap / Negative-Control Protocol → ICU burst-suppression detection。不能只读支持基模的工作。
+- **检验预训练价值**：NeuroAtlas → Promises & Perils → Controlled Evaluation → Identity Trap / Negative-Control Protocol → ICU burst-suppression detection。不能只读支持基模的工作。
 - **构建异构输入**：REVE → LUNA → CSBrain → BrainOmni → FoME / BrainWave。区分空间拓扑、传感器与信号模态。
 - **探索性路线**：SeeEEG → NeuroAtlas → Mantis；再参考 H-Net、I-JEPA、data2vec、SplitJEPA。比较问题和证据，不把跨领域类比当成结论。

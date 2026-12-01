@@ -23,6 +23,7 @@
 - [LaBraM](https://arxiv.org/abs/2405.18765)、[EEG2Rep](https://arxiv.org/abs/2402.17772)、[EEGPT](https://proceedings.neurips.cc/paper_files/paper/2024/hash/4540d267eeec4e5dbd9dae9448f0b739-Abstract-Conference.html)、[EEG-JEPA](https://arxiv.org/abs/2608.00114) 是离散目标与潜在预测路线的对照入口。
 - [ODEBrain](https://proceedings.iclr.cc/paper_files/paper/2026/hash/aebec8058f23a445353c83ede0e1ec48-Abstract-Conference.html) 从连续时间动态图建模脑状态；不能将特定疾病任务的结果外推为通用 EEG 状态预测。
 - [H-Net](https://arxiv.org/abs/2507.07955) 与 [SplitJEPA](https://arxiv.org/abs/2610.12349) 为跨领域方法。关注固定与动态分块、表征因子分解的对照，而非把跨领域性能直接外推到 EEG。
+- [Promises & Perils](https://arxiv.org/html/2611.37346v1) §4：在相同任务数据和骨干下，重建加标签监督大幅提高运动想象与 ERP 冻结读出（κ 0.074→0.367、0.005→0.277），但改为仅重建继续训练后降至 0.146、0.013；重建误差差异很小。持续联合监督亦非完全防止下降。论文还对比 JEPA 型目标和 LaBraM 离散预测，提示只更换预测空间未必解决目标错配。值得区分任务信息的获取、保持和读出；这不是对所有 JEPA 或多任务监督路线的有效性证明。
 - 阅读问题：目标预测波形、离散符号还是潜变量？改变信息粒度能否在相同实际计算量下提升跨来源下游表现？
 
 ## 5. EEG 与语言
