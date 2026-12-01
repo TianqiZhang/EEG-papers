@@ -1,13 +1,14 @@
 # EEG Papers · 脑电文献库
 
-以实际讨论过的公开论文为范围，按研究问题组织、持续增量维护。不是无差别的论文列表，也不把论文的结果等同于已经验证的通用能力。
+以实际讨论过的公开论文为起点，兼收少量具有启发性的跨领域研究。以问题组织证据，而不是以论文数量衡量进展。
 
-**初始索引：2026-11-30，37 篇。** 历史对话仍在分批回溯，未完成全量覆盖；条目按原始论文或正式发表入口去重。年份带 `/` 表示预印本与发表时间可能不同，未确认发表状态的以链接版本为准。
+**更新：2026-12-01。** 初始索引收录于 2026-11-30。 历史对话仍在分批回溯，未完成全量覆盖；条目按原始论文或正式发表入口去重。年份带 `/` 表示预印本与发表时间可能不同，未确认发表状态的以链接版本为准。
 
 - [主题研究笔记](notes/research-questions.md)
+- [核心问题：EEG 专用预训练的独特价值](notes/domain-pretraining.md)
 - [维护规范与回溯队列](MAINTENANCE.md)
 
-## 基础模型
+## 基础模型：如何处理异构信号？
 
 | 论文 | 年份 | 讨论关注点 |
 |---|---|---|
@@ -21,6 +22,10 @@
 | [LUNA](https://arxiv.org/abs/2510.22257) | 2025 | 拓扑无关的高效模型；可变通道。 |
 | [DeeperBrain](https://arxiv.org/abs/2601.06134) | 2026 | 神经生理先验与通用解码。 |
 | [EEG-X](https://arxiv.org/abs/2511.08861) | 2025/26 | 设备无关及噪声鲁棒性；区分真实扰动与模拟扰动。 |
+| [CSBrain](https://arxiv.org/abs/2506.23075) | 2025 | 跨尺度时空 token 化和稀疏注意力。 |
+| [FoME](https://arxiv.org/abs/2409.12454) | 2024/26 | 混合头皮与颅内信号预训练，验证跨模态迁移。 |
+| [BrainWave](https://arxiv.org/abs/2402.10251) | 2024 | 联合侵入与非侵入电信号；总时长不等于头皮 EEG 时长。 |
+| [BrainOmni](https://proceedings.neurips.cc/paper_files/paper/2025/hash/3aef4a18c2646b9d11d9ab4d9bec72c8-Abstract-Conference.html) | 2025 | EEG/MEG 传感器感知的统一 token 化。 |
 
 ## 潜在预测
 
@@ -40,7 +45,9 @@
 | [CerebraGloss](https://openreview.net/pdf?id=Xi1jkajWi9) | 2026 | 临床 EEG 波形图进入 VLM；复用视觉先验，不等同于原始信号基模。 |
 | [EEG-CLIP](https://pmc.ncbi.nlm.nih.gov/articles/PMC12417489/) | 2025 | EEG 与临床文本对比学习；零样本语义对齐。 |
 | [USEA](https://pubmed.ncbi.nlm.nih.gov/42673935/) | 2026 | 异构 EEG 的半监督语言对齐。 |
-| [SeeEEG](https://arxiv.org/abs/2611.17031) | 2026 | 冻结 DINOv3 + 可训练显示前端和分类头；检验视觉特征竞争力。 |
+| [LEGEND](https://papers.miccai.org/miccai-2026/0579-Paper3568.html) | 2026 | 语言指令对齐及潜变量流匹配去噪。 |
+| [CLEF](https://arxiv.org/abs/2605.10817) | 2026 | 全程 EEG 频谱与临床报告/电子病历对齐。 |
+| [MORGOTH](https://doi.org/10.1016/j.landig.2026.101039) | 2026 | 多中心临床 EEG 解读，不能外推为消费场景性能。 |
 
 ## 评测与缩放
 
@@ -55,6 +62,12 @@
 | [What Do EEG Foundation Models Capture from Human Brain Signals?](https://arxiv.org/abs/2605.11410) | 2026 | 表征实际包含的信息及潜在混杂。 |
 | [Probing Spatial and Spectral Grounding in EEG Foundation Models](https://arxiv.org/abs/2610.29367) | 2026 | 空间与频谱干预；分类实验的线性读出限制。 |
 | [EEG foundation models: a critical review of current progress and future directions](https://arxiv.org/abs/2507.11783) | 2025/26 | 评测异质性与通用性证据边界。 |
+| [NeuroAtlas](https://arxiv.org/html/2605.14698) | 2026 | 冻结 EEG、通用时序编码器与专用模型的临床/BCI 比较及混杂控制。 |
+| [The Identity Trap](https://arxiv.org/abs/2606.06647) | 2026 | 被试身份捷径及 1/f 成分诊断。 |
+| [Negative-Control Protocol](https://arxiv.org/abs/2607.24519) | 2026 | 数据集身份、随机初始化与外部队列压力测试。 |
+| [EEG-FM-Audit](https://arxiv.org/abs/2605.26910) | 2026 | 公平调参、范式消融及生理探针。 |
+| [EEG Decoding in Context](https://arxiv.org/html/2611.31171v1) | 2026 | 冻结上下文预测器利用有标签支持集；无需调参不等于无需标签。 |
+| [ICU burst-suppression detection](https://arxiv.org/abs/2606.20074) | 2026 | 临床事件检测中的预训练模型正向例证；全量微调与冻结差异。 |
 
 ## 数据与基线
 
@@ -65,6 +78,9 @@
 | [HumanCOIN](https://arxiv.org/abs/2611.26434) | 2026 | 第一视角操作多模态数据；总时长不能直接视为 EEG 时长。 |
 | [EEGNet](https://pubmed.ncbi.nlm.nih.gov/29932424/) | 2018 | 轻量专用监督基线。 |
 | [Euclidean Alignment](https://arxiv.org/abs/1808.05464) | 2019/20 | 协方差对齐，跨被试迁移；注意测试域统计的使用边界。 |
+| [EEG Conformer](https://doi.org/10.1109/TNSRE.2022.3230250) | 2023 | 卷积与注意力监督基线。 |
+| [Unified EEG data registry](https://onlinelibrary.wiley.com/doi/10.1002/brx2.70046) | 2026 | 数据发现与元数据审核，不等于已取得数据。 |
+| [The More, the Better?](https://doi.org/10.1109/TNSRE.2025.3547616) | 2025 | 系统比较下游 EEG 预处理；不能直接归因于预训练。 |
 
 ## 跨领域方法
 
@@ -73,7 +89,21 @@
 | [H-Net / Dynamic Chunking](https://arxiv.org/abs/2507.07955) | 2025/26 | 端到端学习动态分块；不直接证明 EEG 动态聚合收益。 |
 | [SplitJEPA](https://arxiv.org/abs/2610.12349) | 2026 | 分解不变与变化因素；跨领域启发，非 EEG 证据。 |
 | [LLaVA / Visual Instruction Tuning](https://arxiv.org/abs/2304.08485) | 2023 | 多模态投影和语言指令对齐；EEG-LLM 接口的类比。 |
+| [I-JEPA](https://openaccess.thecvf.com/content/CVPR2023/html/Assran_Self-Supervised_Learning_From_Images_With_a_Joint-Embedding_Predictive_Architecture_CVPR_2023_paper.html) | 2023 | 图像潜变量目标预测；目标与上下文采样。 |
+| [data2vec](https://proceedings.mlr.press/v162/baevski22a.html) | 2022 | 跨视觉、语音与文本的潜在目标自蒸馏，不是统一多模态联合模型。 |
+
+## 探索性路线：通用模型能否替代 EEG 专用预训练？
+
+| 论文 | 年份 | 讨论关注点 |
+|---|---|---|
+| [SeeEEG](https://arxiv.org/abs/2611.17031) | 2026 | 冻结 DINOv3 + 可训练显示前端和分类头；检验视觉特征竞争力。 |
+| [Leveraging Generic Time Series Foundation Models for EEG Classification (Mantis)](https://arxiv.org/html/2510.27522) | 2025 | 新增探索性阅读候选：比较通用/合成预训练与 EEG 专用模型；采用全量适配，不是冻结迁移证据。 |
+
+这些工作并非因结果领先而入选，而是它们改变问题的问法：真正需要 EEG 特定的时空归纳偏置、数据和目标函数的环节在哪里？参见 [专用预训练证据地图](notes/domain-pretraining.md)。
 
 ## 阅读路径
 
-初读：EEGNet → LaBraM → EEGPT → REVE → EEG-Arena → LaBraM at Scale → Compass。再按潜变量预测、输入拓扑、多模态、数据效率分支选读。对照不同评测协议，避免将公开权重的线性 probe 与全量微调混为一谈。
+- **核心路线**：EEGNet / Conformer → LaBraM → EEGPT → REVE → EEG-Arena → LaBraM at Scale → Compass。掌握模型、数据和评价三条主线。
+- **检验预训练价值**：NeuroAtlas → Controlled Evaluation → Identity Trap / Negative-Control Protocol → ICU burst-suppression detection。不能只读支持基模的工作。
+- **构建异构输入**：REVE → LUNA → CSBrain → BrainOmni → FoME / BrainWave。区分空间拓扑、传感器与信号模态。
+- **探索性路线**：SeeEEG → NeuroAtlas → Mantis；再参考 H-Net、I-JEPA、data2vec、SplitJEPA。比较问题和证据，不把跨领域类比当成结论。

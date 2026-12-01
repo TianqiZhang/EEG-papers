@@ -3,6 +3,7 @@
 这些主题是从公开论文之间的关系提炼的阅读笔记。论文结果、解释和待验证问题明确区分；不记录未发表内部实验、私人对话原文或未公开知识产权。
 
 ## 1. 预训练是否真的降低适配成本？
+- 更完整的正反证据、通用模型和适配方式比较见 [EEG 专用预训练的独特价值](domain-pretraining.md)。
 - [EEG-Arena](https://arxiv.org/abs/2609.32743) 对比同一架构的预训练与随机初始化，回答预训练本身的贡献。关注 Protocol II 的不同标注预算。
 - [EEG-FM-Compass](https://doi.org/10.1093/nsr/nwag466) 更直接研究跨被试与少样本场景，轻量专用模型仍是必要比较对象。两项证据并不矛盾：是否优于同架构从头训练，不等于是否优于不同架构专用模型。
 - 阅读问题：分别比较冻结特征、轻量适配器和全量微调；以真实校准时间、标注量、GPU 时间和最终性能衡量成本。明确预训练数据是否与测试来源重叠。
@@ -32,3 +33,13 @@
 - [EEGDash](https://arxiv.org/abs/2606.16041) 提供数据索引与标准接口；原始物理单位、电极身份、空间坐标、参考方式仍需按来源验证。
 - [Euclidean Alignment](https://arxiv.org/abs/1808.05464) 可作跨被试/设备对齐比较；持出域是否参与统计估计必须写清。
 - 阅读问题：数据质量状态与训练切片策略分开；清晰记录滤波、采样率、参考、幅值单位和异常标记；报告泄漏控制。
+
+## 7. 异构传感器之间能否共享表征？
+- [FoME](https://arxiv.org/abs/2409.12454)、[BrainWave](https://arxiv.org/abs/2402.10251) 混合头皮和颅内信号。混合数据的总量不能直接视作头皮 EEG 预训练量；共同训练并不等于已经证明跨模态正迁移。
+- [BrainOmni](https://proceedings.neurips.cc/paper_files/paper/2025/hash/3aef4a18c2646b9d11d9ab4d9bec72c8-Abstract-Conference.html) 检验 EEG/MEG 的传感器感知 token 化；[CSBrain](https://arxiv.org/abs/2506.23075) 关注空间和时间多尺度。
+- 阅读问题：混合模态时，是否分别报告头皮 EEG、颅内 EEG、MEG 的数据量和下游收益？共享与独立编码、模态对齐、传感器布局变化应分开比较。
+
+## 8. 数据准入、通道和预处理
+- [Unified EEG data registry](https://onlinelibrary.wiley.com/doi/10.1002/brx2.70046) 与 EEGDash 互补：前者发现和审计数据来源，后者提供数据读取接口。目录条目不等于可用训练记录。
+- [I-CARE v2.1 原始发布](https://physionet.org/content/i-care/2.1/) 与 [EEGDash NM000289](https://eegdash.org/api/dataset/eegdash.dataset.NM000289.html) 是核查临床数据量、幅值单位与来源质量的入口。恢复数字信号与证明真实物理单位是不同问题；归一化不能恢复量化时丢失的信息。
+- [The More, the Better?](https://doi.org/10.1109/TNSRE.2025.3547616) 比较下游深度学习任务的预处理流程，不直接证明预训练最优策略。区分原始记录质量、数据入库与训练采样权重，同时考察空间覆盖、有效通道与参考方式，而不是只数通道。
