@@ -4,6 +4,8 @@ This repository is a curated public literature knowledge base, not a dataset of 
 
 ## Use evidence responsibly
 
+This repository supports independent reasoning. It does not prescribe a research agenda or an accepted conclusion. Treat interpretations and ideas as optional hypotheses, and independently revisit source evidence or overturn them when warranted. Keep retrieval simple; read only what is relevant.
+
 - Identify the research question first (architecture, objective, data, evaluation, transfer, or modality), then compare the relevant papers. Do not read every file into one prompt by default.
 - Distinguish frozen readout, parameter-efficient adaptation, full fine-tuning, and training from scratch. Check label budget, data overlap, split, metric, baseline, seed, and uncertainty before comparing results.
 - Cite the original source and the exact section/table where possible. Research notes are secondary interpretations, not a substitute for the primary paper. Unknown or unchecked details remain unknown.
