@@ -15,12 +15,13 @@
 - 阅读问题：空间身份、参考电极和幅值信息应如何保留？固定映射、可训练适配器、冻结/微调应独立比较。
 
 ## 3. 数据规模、数据效率与模型规模
-- [LaBraM at Scale](https://arxiv.org/abs/2611.03165)：重点阅读 Figure 9 / Data Fraction 与各模型规模对比。数据池总时长与数据集构成同时变化的比较，不能视为只改变数据量的因果实验；固定数据池抽样更接近受控比较。
+- [LaBraM at Scale](https://arxiv.org/abs/2611.03165)：重点阅读 Figure 10 / Data Fraction 与各模型规模对比。数据池总时长与数据集构成同时变化的比较，不能视为只改变数据量的因果实验；固定数据池抽样更接近受控比较。
 - [EEG-DLite](https://arxiv.org/abs/2512.12210)：数据蒸馏提供效率研究入口。需监控难例、稀有任务和来源的覆盖。
 - 阅读问题：报告独立被试、来源、有效时长、重复和质量控制；不能以总小时数替代多样性。比较相同训练预算下的数据选择。
 
 ## 4. 表征目标与动态建模
 - [LaBraM](https://arxiv.org/abs/2405.18765)、[EEG2Rep](https://arxiv.org/abs/2402.17772)、[EEGPT](https://proceedings.neurips.cc/paper_files/paper/2024/hash/4540d267eeec4e5dbd9dae9448f0b739-Abstract-Conference.html)、[EEG-JEPA](https://arxiv.org/abs/2608.00114) 是离散目标与潜在预测路线的对照入口。
+- [INCEPT 简档](../papers/2608.24597-incept.md)：同一架构和 TUEG 语料、全量微调下，结合跨视图不变性与掩码目标有相对收益；不等于冻结表征或跨 session 证据。
 - [ODEBrain](https://proceedings.iclr.cc/paper_files/paper/2026/hash/aebec8058f23a445353c83ede0e1ec48-Abstract-Conference.html) 从连续时间动态图建模脑状态；不能将特定疾病任务的结果外推为通用 EEG 状态预测。
 - [H-Net](https://arxiv.org/abs/2507.07955) 与 [SplitJEPA](https://arxiv.org/abs/2610.12349) 为跨领域方法。关注固定与动态分块、表征因子分解的对照，而非把跨领域性能直接外推到 EEG。
 - [Promises & Perils](https://arxiv.org/html/2611.37346v1) §4：在相同任务数据和骨干下，重建加标签监督大幅提高运动想象与 ERP 冻结读出（κ 0.074→0.367、0.005→0.277），但改为仅重建继续训练后降至 0.146、0.013；重建误差差异很小。持续联合监督亦非完全防止下降。论文还对比 JEPA 型目标和 LaBraM 离散预测，提示只更换预测空间未必解决目标错配。值得区分任务信息的获取、保持和读出；这不是对所有 JEPA 或多任务监督路线的有效性证明。

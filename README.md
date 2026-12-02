@@ -22,7 +22,7 @@
 | 通用视觉或时序模型能否替代 EEG 专用模型？ | [证据地图](notes/domain-pretraining.md) | SeeEEG、Mantis、NeuroAtlas |
 | 怎样把 EEG 与语义或其他传感器连接？ | [EEG 与语言](notes/research-questions.md#5-eeg-与语言)、[异构传感器](notes/research-questions.md#7-异构传感器之间能否共享表征) | NeuroLM、EEG-CLIP、BrainOmni、FoME |
 
-**档案覆盖：57 篇索引，1 篇深读档案。** 下方有“深读笔记”链接的条目已核对主要论证，其余当前为索引（非全文审查）。以后新增“简档”及“深读”标记，逐篇补齐。
+**档案覆盖：59 篇索引，1 篇深读档案、5 篇简档。** 下方有“深读笔记”链接的条目已核对主要论证，尚无档案链接的条目为索引（非全文审查）。“简档”已核对关键正文及数值，尚未完整核查附录和复现细节。
 
 ## 基础模型：如何处理异构信号？
 
@@ -30,11 +30,11 @@
 |---|---|---|
 | [BENDR](https://arxiv.org/abs/2101.12037) | 2021 | 对比式自监督与 Transformer；观察跨数据集迁移。 |
 | [BIOT](https://proceedings.neurips.cc/paper_files/paper/2023/hash/f6b30f3e2dd9cb53bbf2024402d02295-Abstract.html) | 2023 | 异构生理信号统一建模；跨数据集训练。 |
-| [LaBraM](https://arxiv.org/abs/2405.18765) | 2024 | 离散神经频谱 tokenizer 提供掩码预测目标；下游直接接收波形片段。 |
+| [LaBraM](https://arxiv.org/abs/2405.18765) | 2024 | 离散神经频谱 tokenizer 提供掩码预测目标；下游直接接收波形片段。 [简档](papers/2405.18765-labram.md) |
 | [EEGPT](https://proceedings.neurips.cc/paper_files/paper/2024/hash/4540d267eeec4e5dbd9dae9448f0b739-Abstract-Conference.html) | 2024 | 时空 EEG 表征及预测学习；关注冻结特征与适配。 |
 | [EEG2Rep](https://arxiv.org/abs/2402.17772) | 2024 | 信息性掩码与潜空间预测；不只是波形重建。 |
 | [CBraMod](https://arxiv.org/abs/2412.07236) | 2025 | 交叉时空注意力；任务间迁移与强基线。 |
-| [REVE](https://arxiv.org/abs/2510.21585) | 2025 | 连续空间和时间位置编码，异构布局。 |
+| [REVE](https://arxiv.org/abs/2510.21585) | 2025 | 连续空间和时间位置编码，异构布局。 [简档](papers/2510.21585-reve.md) |
 | [LUNA](https://arxiv.org/abs/2510.22257) | 2025 | 拓扑无关的高效模型；可变通道。 |
 | [DeeperBrain](https://arxiv.org/abs/2601.06134) | 2026 | 神经生理先验与通用解码。 |
 | [EEG-X](https://arxiv.org/abs/2511.08861) | 2025/26 | 设备无关及噪声鲁棒性；区分真实扰动与模拟扰动。 |
@@ -51,6 +51,7 @@
 | [Laya](https://arxiv.org/abs/2603.16281) | 2026 | LeJEPA 风格潜变量预测。 |
 | [PATCHCODE](https://proceedings.mlr.press/v306/yu26aa.html) | 2026 | 离散潜变量预测。 |
 | [SPERA](https://arxiv.org/abs/2610.10571) | 2026 | 球面几何及频谱感知潜变量预测。 |
+| [INCEPT](https://arxiv.org/abs/2608.24597) | 2026 | 新研究候选：同一记录跨视图对齐与掩码目标的联合消融；全量微调。[简档](papers/2608.24597-incept.md) |
 | [ODEBrain](https://proceedings.iclr.cc/paper_files/paper/2026/hash/aebec8058f23a445353c83ede0e1ec48-Abstract-Conference.html) | 2026 | 连续时间动态 EEG 图；从状态表示到状态演化。 |
 
 ## 多模态与语义
@@ -71,11 +72,12 @@
 
 | 论文 | 年份 | 讨论关注点 |
 |---|---|---|
-| [EEG-Arena](https://arxiv.org/abs/2609.32743) | 2026 | 广泛评测；同架构预训练/随机初始化与标注预算对照。 |
+| [EEG-Arena](https://arxiv.org/abs/2609.32743) | 2026 | 广泛评测；同架构预训练/随机初始化与标注预算对照。 [简档](papers/2609.32743-eeg-arena.md) |
+| [OmniEEG-Bench](https://arxiv.org/abs/2606.00815) | 2026 | 54 数据集、六任务族、10 个基模；模型规模和语料多样性与排名相关，非受控因果实验。 |
 | [EEG-FM-Compass](https://doi.org/10.1093/nsr/nwag466) | 2026 | 综述、LOSO、少样本适配、计算开销及专用模型比较。 |
 | [EEG-FM-Bench](https://proceedings.mlr.press/v306/xiong26f.html) | 2026 | 系统评测与诊断；读出与训练协议。 |
 | [NeuralBench](https://arxiv.org/abs/2605.08495) | 2026 | 跨神经数据任务统一评测；模型比较依赖协议。 |
-| [LaBraM at Scale](https://arxiv.org/abs/2611.03165) | 2026 | 扩展模型和数据；数据组成、下游收益饱和及冻结/微调差异。 |
+| [LaBraM at Scale](https://arxiv.org/abs/2611.03165) | 2026 | 扩展模型和数据；数据组成、下游收益饱和及冻结/微调差异。 [简档](papers/2611.03165-labram-at-scale.md) |
 | [EEG foundation models: a critical review of current progress and future directions](https://arxiv.org/abs/2507.11783) | 2025/26 | 评测异质性与通用性证据边界。 |
 | [NeuroAtlas](https://arxiv.org/html/2605.14698) | 2026 | 冻结 EEG、通用时序编码器与专用模型的临床/BCI 比较及混杂控制。 |
 
