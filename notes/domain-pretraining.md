@@ -22,7 +22,7 @@
 
 ## 从性能比较到学习机制
 
-[Promises & Perils of EEG Foundation Models: On the Role of Pretraining](https://arxiv.org/html/2611.37346v1)（2026-11-27 预印本）将问题推进一步：预训练到底学到了什么？该工作比较 23 个编码器配置、34 个数据集，使用冻结骨干和匹配的注意力池化分类头。
+[Promises & Perils of EEG Foundation Models: On the Role of Pretraining](https://arxiv.org/html/2611.37346v1)（2026-11-27 预印本；[逐篇档案与具体实验](../papers/2611.37346-promises-perils.md)）将问题推进一步：预训练到底学到了什么？该工作比较 23 个编码器配置、34 个数据集，使用冻结骨干和匹配的注意力池化分类头。
 
 - 五类主要任务中，预训练相对随机权重的平均 Cohen κ 增益为 +0.070；两组都补充传统频谱、协方差和相干特征后，差距仅 +0.002。睡眠和临床收益最大，运动想象、ERP 收益有限。
 - 对 EEG 做共享傅里叶相位扰动，保留整窗功率谱与复交叉谱，但破坏事件时间结构。REVE-small 在这种信号上预训练后迁移到真实 EEG 的 κ 为 0.349，真实 EEG 预训练为 0.347。LaBraM 的原生离散预测目标也出现类似结果。相同扰动却严重损害监督 ERP 解码。

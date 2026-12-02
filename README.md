@@ -2,12 +2,27 @@
 
 以实际讨论过的公开论文为起点，兼收少量具有启发性的跨领域研究。以问题组织证据，而不是以论文数量衡量进展。
 
-**更新：2026-12-01。** 初始索引收录于 2026-11-30。 历史对话仍在分批回溯，未完成全量覆盖；条目按原始论文或正式发表入口去重。年份带 `/` 表示预印本与发表时间可能不同，未确认发表状态的以链接版本为准。
+**更新：2026-12-02。** 初始索引收录于 2026-11-30。 历史对话仍在分批回溯，未完成全量覆盖；条目按原始论文或正式发表入口去重。年份带 `/` 表示预印本与发表时间可能不同，未确认发表状态的以链接版本为准。
 
 - [给研究 Agent 的入口与阅读规则](AGENTS.md)
 - [主题研究笔记](notes/research-questions.md)
 - [核心问题：EEG 专用预训练的独特价值](notes/domain-pretraining.md)
 - [维护规范与回溯队列](MAINTENANCE.md)
+
+## 从研究问题出发
+
+先定位问题，再读主题综合，最后按需打开原文或逐篇档案；不必一次读完全部索引。
+
+| 想回答的问题 | 主题入口 | 优先论文 |
+|---|---|---|
+| EEG 专用预训练是否真的有价值？ | [证据地图](notes/domain-pretraining.md) | Promises & Perils、NeuroAtlas、EEG-Arena |
+| 怎样改进目标函数与信息组织？ | [表征目标](notes/research-questions.md#4-表征目标与动态建模) | EEG-JEPA、EEG2Rep、Promises & Perils、H-Net |
+| 怎样处理各异的电极、数据和布局？ | [空间与读出](notes/research-questions.md#2-eeg-的空间频率和读出)、[数据准入](notes/research-questions.md#8-数据准入通道和预处理) | REVE、LUNA、CSBrain、EEGDash |
+| 更大数据是否真的带来收益？ | [缩放与效率](notes/research-questions.md#3-数据规模数据效率与模型规模) | LaBraM at Scale、EEG-DLite |
+| 通用视觉或时序模型能否替代 EEG 专用模型？ | [证据地图](notes/domain-pretraining.md) | SeeEEG、Mantis、NeuroAtlas |
+| 怎样把 EEG 与语义或其他传感器连接？ | [EEG 与语言](notes/research-questions.md#5-eeg-与语言)、[异构传感器](notes/research-questions.md#7-异构传感器之间能否共享表征) | NeuroLM、EEG-CLIP、BrainOmni、FoME |
+
+**档案覆盖：57 篇索引，1 篇深读档案。** 下方有“深读笔记”链接的条目已核对主要论证，其余当前为索引（非全文审查）。以后新增“简档”及“深读”标记，逐篇补齐。
 
 ## 基础模型：如何处理异构信号？
 

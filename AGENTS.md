@@ -1,6 +1,6 @@
 # EEG Papers — Research Agent Guide
 
-This repository is a curated public literature knowledge base, not a dataset of ground truth or an experimental repository. Notes are in Chinese; original sources are linked. Start with [README](README.md), then read the relevant problem map in [notes/research-questions.md](notes/research-questions.md) or [notes/domain-pretraining.md](notes/domain-pretraining.md). For detailed evidence, follow the corresponding paper archive under `papers/`. If no archive link exists, it is currently an indexed paper, not yet deeply reviewed.
+This repository is a curated public literature knowledge base, not a dataset of ground truth or an experimental repository. Notes are in Chinese; original sources are linked. Start with [README](README.md), then read the relevant problem map in [notes/research-questions.md](notes/research-questions.md) or [notes/domain-pretraining.md](notes/domain-pretraining.md). For detailed evidence, follow the corresponding paper archive under `papers/`. If no archive link exists, it is currently indexed, not yet deeply reviewed. Select a research question using the quick route table first. Inside a deep archive, read the short takeaway before the method and experimental evidence; use section-level citations and check the primary paper for unverified details.
 
 ## Use evidence responsibly
 
