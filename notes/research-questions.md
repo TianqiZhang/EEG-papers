@@ -11,6 +11,7 @@
 ## 2. EEG 的空间、频率和读出
 - [Probing Spatial and Spectral Grounding](https://arxiv.org/abs/2610.29367) 通过空间/频谱扰动研究表征。分类实验的线性读出评价不能直接等同于全量微调的能力。非线性读出可能揭示线性不可分的信息，但也可能自行学习任务特征。
 - [SeeEEG](https://arxiv.org/abs/2611.17031) 以冻结 DINOv3 加任务可训练的显示前端与分类头，论文中八项平衡准确率领先冻结 EEG 基模；不足以证明固定视图的零样本迁移或所有微调协议更优。关注参考方式、视觉 patch 与时间/导联对齐。
+- [HEAR 简档](../papers/2510.12515-hear.md)：同任务跨布局微调后推理，BCI-IV-2B 的双向布局对照；全局字典 1,132 个身份仍需可靠坐标来源。
 - [REVE](https://arxiv.org/abs/2510.21585)、[LUNA](https://arxiv.org/abs/2510.22257)、[SPERA](https://arxiv.org/abs/2610.10571)：分别关注空间坐标编码、异构布局及几何频谱先验。
 - 阅读问题：空间身份、参考电极和幅值信息应如何保留？固定映射、可训练适配器、冻结/微调应独立比较。
 
@@ -29,6 +30,7 @@
 
 ## 5. EEG 与语言
 - [NeuroLM](https://arxiv.org/abs/2409.00101)、[EEG-CLIP](https://pmc.ncbi.nlm.nih.gov/articles/PMC12417489/)、[CerebraGloss](https://openreview.net/pdf?id=Xi1jkajWi9) 分别提供量化语言模型、文本对比学习、临床图像视觉语言模型路线。语言表现与 EEG 表征的通用性是两个不同问题。
+- [EEG-Video-R1 简档](../papers/2611.38342-eeg-video-r1.md) 提供多帧视觉语言路线；区分整记录问答/定位与冻结窗口表征，窗口聚合规则改变比较差距。与 [SeeEEG 简档](../papers/2611.17031-seeeeg.md) 对比训练目标、上下文及标签预算。
 - 阅读问题：先验证原始 EEG 编码器不依赖语言后端的迁移表现，再评价跨模态对齐；明确标签、提示和任务文本是否泄漏目标。
 
 ## 6. 数据质量与可复现性
