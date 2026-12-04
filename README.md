@@ -2,7 +2,7 @@
 
 以实际讨论过的公开论文为起点，兼收少量具有启发性的跨领域研究。以问题组织证据，而不是以论文数量衡量进展。保留事实、原文与证据边界，帮助读者独立判断；不预设研究路线或结论。
 
-**更新：2026-12-03。** 初始索引收录于 2026-11-30。 历史对话仍在分批回溯，未完成全量覆盖；条目按原始论文或正式发表入口去重。年份带 `/` 表示预印本与发表时间可能不同，未确认发表状态的以链接版本为准。
+**更新：2026-12-04。** 初始索引收录于 2026-11-30。 历史对话仍在分批回溯，未完成全量覆盖；条目按原始论文或正式发表入口去重。年份带 `/` 表示预印本与发表时间可能不同，未确认发表状态的以链接版本为准。
 
 - [给研究 Agent 的入口与阅读规则](AGENTS.md)
 - [主题研究笔记](notes/research-questions.md)
@@ -16,13 +16,13 @@
 | 想回答的问题 | 主题入口 | 优先论文 |
 |---|---|---|
 | EEG 专用预训练是否真的有价值？ | [证据地图](notes/domain-pretraining.md) | Promises & Perils、NeuroAtlas、EEG-Arena |
-| 怎样改进目标函数与信息组织？ | [表征目标](notes/research-questions.md#4-表征目标与动态建模) | EEG-JEPA、EEG2Rep、Promises & Perils、H-Net |
-| 怎样处理各异的电极、数据和布局？ | [空间与读出](notes/research-questions.md#2-eeg-的空间频率和读出)、[数据准入](notes/research-questions.md#8-数据准入通道和预处理) | REVE、HEAR、LUNA、CSBrain、EEGDash |
+| 怎样改进目标函数与信息组织？ | [表征目标](notes/research-questions.md#4-表征目标与动态建模) | LaBraM、CodeBrain、EEG-JEPA、EEG-World、Promises & Perils、H-Net |
+| 怎样处理各异的电极、数据和布局？ | [空间与读出](notes/research-questions.md#2-eeg-的空间频率和读出)、[数据准入](notes/research-questions.md#8-数据准入通道和预处理) | REVE、HEAR、ZUNA、LUNA、CSBrain、EEGDash |
 | 更大数据是否真的带来收益？ | [缩放与效率](notes/research-questions.md#3-数据规模数据效率与模型规模) | LaBraM at Scale、EEG-DLite |
 | 通用视觉或时序模型能否替代 EEG 专用模型？ | [证据地图](notes/domain-pretraining.md) | SeeEEG、Mantis、NeuroAtlas |
 | 怎样把 EEG 与语义或其他传感器连接？ | [EEG 与语言](notes/research-questions.md#5-eeg-与语言)、[异构传感器](notes/research-questions.md#7-异构传感器之间能否共享表征) | NeuroLM、EEG-Video-R1、EEG-CLIP、BrainOmni、FoME |
 
-**档案覆盖：62 篇索引，1 篇深读档案、9 篇简档。** 下方有“深读笔记”链接的条目已核对主要论证，尚无档案链接的条目为索引（非全文审查）。“简档”已核对关键正文及数值，尚未完整核查附录和复现细节。
+**档案覆盖：65 篇索引，1 篇深读档案、13 篇简档。** 下方有“深读笔记”链接的条目已核对主要论证，尚无档案链接的条目为索引（非全文审查）。“简档”已核对关键正文及数值，尚未完整核查附录和复现细节。
 
 ## 基础模型：如何处理异构信号？
 
@@ -31,11 +31,13 @@
 | [BENDR](https://arxiv.org/abs/2101.12037) | 2021 | 对比式自监督与 Transformer；观察跨数据集迁移。 |
 | [BIOT](https://proceedings.neurips.cc/paper_files/paper/2023/hash/f6b30f3e2dd9cb53bbf2024402d02295-Abstract.html) | 2023 | 异构生理信号统一建模；跨数据集训练。 |
 | [LaBraM](https://arxiv.org/abs/2405.18765) | 2024 | 离散神经频谱 tokenizer 提供掩码预测目标；下游直接接收波形片段。 [简档](papers/2405.18765-labram.md) |
+| [CodeBrain](https://arxiv.org/abs/2506.09110) | 2025/26 | 时频双词表与多尺度状态空间骨干；Tokenizer 20 epoch，不是同条件短训对照。[简档](papers/2506.09110-codebrain.md) |
 | [EEGPT](https://proceedings.neurips.cc/paper_files/paper/2024/hash/4540d267eeec4e5dbd9dae9448f0b739-Abstract-Conference.html) | 2024 | 时空 EEG 表征及预测学习；关注冻结特征与适配。 |
 | [EEG2Rep](https://arxiv.org/abs/2402.17772) | 2024 | 信息性掩码与潜空间预测；不只是波形重建。 |
 | [CBraMod](https://arxiv.org/abs/2412.07236) | 2025 | 交叉时空注意力；任务间迁移与强基线。 |
 | [REVE](https://arxiv.org/abs/2510.21585) | 2025 | 连续空间和时间位置编码，异构布局。 [简档](papers/2510.21585-reve.md) |
 | [HEAR](https://arxiv.org/html/2510.12515v1) | 2025 | 电极字典与坐标引导注意力；跨布局零样本（任务微调后）。[简档](papers/2510.12515-hear.md) |
+| [ZUNA](https://arxiv.org/abs/2602.18478) | 2026 | 坐标条件扩散自编码器；跨布局通道插补不是实测信号。[简档](papers/2602.18478-zuna.md) |
 | [LUNA](https://arxiv.org/abs/2510.22257) | 2025 | 拓扑无关的高效模型；可变通道。 |
 | [DeeperBrain](https://arxiv.org/abs/2601.06134) | 2026 | 神经生理先验与通用解码。 |
 | [EEG-X](https://arxiv.org/abs/2511.08861) | 2025/26 | 设备无关及噪声鲁棒性；区分真实扰动与模拟扰动。 |
@@ -53,13 +55,14 @@
 | [PATCHCODE](https://proceedings.mlr.press/v306/yu26aa.html) | 2026 | 离散潜变量预测。 |
 | [SPERA](https://arxiv.org/abs/2610.10571) | 2026 | 球面几何及频谱感知潜变量预测。 |
 | [INCEPT](https://arxiv.org/abs/2608.24597) | 2026 | 新研究候选：同一记录跨视图对齐与掩码目标的联合消融；全量微调。[简档](papers/2608.24597-incept.md) |
+| [EEG-World](https://arxiv.org/html/2611.32825v1) | 2026 | 新研究候选：历史条件的频带动力学预测与个体校准，强历史线性对照。[简档](papers/2611.32825-eeg-world.md) |
 | [ODEBrain](https://proceedings.iclr.cc/paper_files/paper/2026/hash/aebec8058f23a445353c83ede0e1ec48-Abstract-Conference.html) | 2026 | 连续时间动态 EEG 图；从状态表示到状态演化。 |
 
 ## 多模态与语义
 
 | 论文 | 年份 | 讨论关注点 |
 |---|---|---|
-| [NeuroLM](https://arxiv.org/abs/2409.00101) | 2025 | EEG 量化与语言/多任务训练；区分编码器与语言解码器价值。 |
+| [NeuroLM](https://arxiv.org/abs/2409.00101) | 2025 | EEG 量化与语言/多任务训练；区分编码器与语言解码器价值。[简档](papers/2409.00101-neurolm.md) |
 | [EEG-Video-R1](https://arxiv.org/html/2611.38342v1) | 2026 | 新研究候选：多帧脑电可视化、视频语言模型任务监督与整记录定位。[简档](papers/2611.38342-eeg-video-r1.md) |
 | [CerebraGloss](https://openreview.net/pdf?id=Xi1jkajWi9) | 2026 | 临床 EEG 波形图进入 VLM；复用视觉先验，不等同于原始信号基模。 |
 | [EEG-CLIP](https://pmc.ncbi.nlm.nih.gov/articles/PMC12417489/) | 2025 | EEG 与临床文本对比学习；零样本语义对齐。 |

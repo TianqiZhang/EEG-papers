@@ -12,6 +12,7 @@
 - [Probing Spatial and Spectral Grounding](https://arxiv.org/abs/2610.29367) 通过空间/频谱扰动研究表征。分类实验的线性读出评价不能直接等同于全量微调的能力。非线性读出可能揭示线性不可分的信息，但也可能自行学习任务特征。
 - [SeeEEG](https://arxiv.org/abs/2611.17031) 以冻结 DINOv3 加任务可训练的显示前端与分类头，论文中八项平衡准确率领先冻结 EEG 基模；不足以证明固定视图的零样本迁移或所有微调协议更优。关注参考方式、视觉 patch 与时间/导联对齐。
 - [HEAR 简档](../papers/2510.12515-hear.md)：同任务跨布局微调后推理，BCI-IV-2B 的双向布局对照；全局字典 1,132 个身份仍需可靠坐标来源。
+- [ZUNA 简档](../papers/2602.18478-zuna.md)：坐标条件通道插补优于球面样条，尤其高 dropout；重建误差与实际下游迁移是不同证据，生成导联不能等同于测量导联。
 - [REVE](https://arxiv.org/abs/2510.21585)、[LUNA](https://arxiv.org/abs/2510.22257)、[SPERA](https://arxiv.org/abs/2610.10571)：分别关注空间坐标编码、异构布局及几何频谱先验。
 - 阅读问题：空间身份、参考电极和幅值信息应如何保留？固定映射、可训练适配器、冻结/微调应独立比较。
 
@@ -23,10 +24,21 @@
 ## 4. 表征目标与动态建模
 - [LaBraM](https://arxiv.org/abs/2405.18765)、[EEG2Rep](https://arxiv.org/abs/2402.17772)、[EEGPT](https://proceedings.neurips.cc/paper_files/paper/2024/hash/4540d267eeec4e5dbd9dae9448f0b739-Abstract-Conference.html)、[EEG-JEPA](https://arxiv.org/abs/2608.00114) 是离散目标与潜在预测路线的对照入口。
 - [INCEPT 简档](../papers/2608.24597-incept.md)：同一架构和 TUEG 语料、全量微调下，结合跨视图不变性与掩码目标有相对收益；不等于冻结表征或跨 session 证据。
+- [EEG-World 简档](../papers/2611.32825-eeg-world.md)：6s 历史预测 10s 频带功率，视频条件与个体校准可比较；历史线性对照、无校准 MSE 和跨设备的负结果限定证据。不是下游任务读出或真波形预测。
 - [ODEBrain](https://proceedings.iclr.cc/paper_files/paper/2026/hash/aebec8058f23a445353c83ede0e1ec48-Abstract-Conference.html) 从连续时间动态图建模脑状态；不能将特定疾病任务的结果外推为通用 EEG 状态预测。
 - [H-Net](https://arxiv.org/abs/2507.07955) 与 [SplitJEPA](https://arxiv.org/abs/2610.12349) 为跨领域方法。关注固定与动态分块、表征因子分解的对照，而非把跨领域性能直接外推到 EEG。
 - [Promises & Perils](https://arxiv.org/html/2611.37346v1) §4：在相同任务数据和骨干下，重建加标签监督大幅提高运动想象与 ERP 冻结读出（κ 0.074→0.367、0.005→0.277），但改为仅重建继续训练后降至 0.146、0.013；重建误差差异很小。持续联合监督亦非完全防止下降。论文还对比 JEPA 型目标和 LaBraM 离散预测，提示只更换预测空间未必解决目标错配。值得区分任务信息的获取、保持和读出；这不是对所有 JEPA 或多任务监督路线的有效性证明。
 - 阅读问题：目标预测波形、离散符号还是潜变量？改变信息粒度能否在相同实际计算量下提升跨来源下游表现？
+
+**离散 tokenizer 的训练时间与目标。** 对比实际配置，而不是把不同阶段的 epoch 混合：
+| 论文 | 数据小时 | Tokenizer epoch / checkpoint | 论文峰值 LR | EEG batch |
+|---|---:|---|---:|---:|
+| [LaBraM](../papers/2405.18765-labram.md) 附录 C Table 3 | 2,535 | 100 | 5e-5 | 1024 |
+| [NeuroLM](../papers/2409.00101-neurolm.md) D.1 Table 7 | 约25,000 | 50 | 5e-5 | 512（另有文本） |
+| [CodeBrain](../papers/2506.09110-codebrain.md) J.1 Table 9 | 9,246 | 20 | 1e-4 | 256 |
+| [LaBraM at Scale](../papers/2611.03165-labram-at-scale.md) B.4 Table 8 | 25,067/49,628/79,910 | ep39/ep16/ep39 | 8e-4/2.4e-4/2.4e-4 | 2048/2048/6144 |
+
+原版公开代码对 LR 按全局 batch 缩放，官方命令推得 4e-4，未核实原论文实验实际 LR；Scale 表值明确已缩放。各论文的数据组成、目标、词表及采样曝光不一致；少于100 epoch 的有效 tokenizer 已存在，但缺少同原版语料与架构下等下游性能的训练日程消融。重建损失、code 利用率与最终解码性能分别是不同指标。
 
 ## 5. EEG 与语言
 - [NeuroLM](https://arxiv.org/abs/2409.00101)、[EEG-CLIP](https://pmc.ncbi.nlm.nih.gov/articles/PMC12417489/)、[CerebraGloss](https://openreview.net/pdf?id=Xi1jkajWi9) 分别提供量化语言模型、文本对比学习、临床图像视觉语言模型路线。语言表现与 EEG 表征的通用性是两个不同问题。
