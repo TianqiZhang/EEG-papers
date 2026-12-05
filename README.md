@@ -2,7 +2,7 @@
 
 以实际讨论过的公开论文为起点，兼收少量具有启发性的跨领域研究。以问题组织证据，而不是以论文数量衡量进展。保留事实、原文与证据边界，帮助读者独立判断；不预设研究路线或结论。
 
-**更新：2026-12-04。** 初始索引收录于 2026-11-30。 历史对话仍在分批回溯，未完成全量覆盖；条目按原始论文或正式发表入口去重。年份带 `/` 表示预印本与发表时间可能不同，未确认发表状态的以链接版本为准。
+**更新：2026-12-05。** 初始索引收录于 2026-11-30。 历史对话仍在分批回溯，未完成全量覆盖；条目按原始论文或正式发表入口去重。年份带 `/` 表示预印本与发表时间可能不同，未确认发表状态的以链接版本为准。
 
 - [给研究 Agent 的入口与阅读规则](AGENTS.md)
 - [主题研究笔记](notes/research-questions.md)
@@ -16,13 +16,13 @@
 | 想回答的问题 | 主题入口 | 优先论文 |
 |---|---|---|
 | EEG 专用预训练是否真的有价值？ | [证据地图](notes/domain-pretraining.md) | Promises & Perils、NeuroAtlas、EEG-Arena |
-| 怎样改进目标函数与信息组织？ | [表征目标](notes/research-questions.md#4-表征目标与动态建模) | LaBraM、CodeBrain、EEG-JEPA、EEG-World、Promises & Perils、H-Net |
+| 怎样改进目标函数与信息组织？ | [表征目标](notes/research-questions.md#4-表征目标与动态建模) | LaBraM、预训练目标实证比较、EEG-JEPA、EEG-World、Promises & Perils |
 | 怎样处理各异的电极、数据和布局？ | [空间与读出](notes/research-questions.md#2-eeg-的空间频率和读出)、[数据准入](notes/research-questions.md#8-数据准入通道和预处理) | REVE、HEAR、ZUNA、LUNA、CSBrain、EEGDash |
 | 更大数据是否真的带来收益？ | [缩放与效率](notes/research-questions.md#3-数据规模数据效率与模型规模) | LaBraM at Scale、EEG-DLite |
-| 通用视觉或时序模型能否替代 EEG 专用模型？ | [证据地图](notes/domain-pretraining.md) | SeeEEG、Mantis、NeuroAtlas |
+| 通用视觉或时序模型能否替代 EEG 专用模型？ | [证据地图](notes/domain-pretraining.md) | SeeEEG、Temporal folding、Mantis、NeuroAtlas |
 | 怎样把 EEG 与语义或其他传感器连接？ | [EEG 与语言](notes/research-questions.md#5-eeg-与语言)、[异构传感器](notes/research-questions.md#7-异构传感器之间能否共享表征) | NeuroLM、EEG-Video-R1、EEG-CLIP、BrainOmni、FoME |
 
-**档案覆盖：65 篇索引，1 篇深读档案、13 篇简档。** 下方有“深读笔记”链接的条目已核对主要论证，尚无档案链接的条目为索引（非全文审查）。“简档”已核对关键正文及数值，尚未完整核查附录和复现细节。
+**档案覆盖：68 篇索引，1 篇深读档案、17 篇简档。** 下方有“深读笔记”链接的条目已核对主要论证，尚无档案链接的条目为索引（非全文审查）。“简档”已核对关键正文及数值，尚未完整核查附录和复现细节。
 
 ## 基础模型：如何处理异构信号？
 
@@ -93,9 +93,10 @@
 | 论文 | 年份 | 讨论关注点 |
 |---|---|---|
 | [Promises & Perils of EEG Foundation Models: On the Role of Pretraining](https://arxiv.org/html/2611.37346v1) | 2026 | 对照随机权重、经典特征、频谱替代信号及监督目标；诊断预训练目标与下游任务错配。[深读笔记](papers/2611.37346-promises-perils.md) |
+| [An Empirical Comparison of Pretraining Objectives](https://arxiv.org/html/2612.04233v1) | 2026 | 新研究候选：共享 VQ 与骨干的目标比较、等算力与中间层证据。[简档](papers/2612.04233-pretraining-objectives.md) |
 | [Controlled Evaluation of EEG Foundation Models](https://arxiv.org/abs/2610.32067) | 2026 | 随机初始化、频带功率及验证集选择的 probe。 |
 | [What Do EEG Foundation Models Capture from Human Brain Signals?](https://arxiv.org/abs/2605.11410) | 2026 | 表征实际包含的信息及潜在混杂。 |
-| [Probing Spatial and Spectral Grounding in EEG Foundation Models](https://arxiv.org/abs/2610.29367) | 2026 | 空间与频谱干预；分类实验的线性读出限制。 |
+| [Probing Spatial and Spectral Grounding in EEG Foundation Models](https://arxiv.org/abs/2610.29367) | 2026 | 空间与频谱干预；分类实验的线性读出限制。[简档](papers/2610.29367-spatial-spectral-grounding.md) |
 | [The Identity Trap](https://arxiv.org/abs/2606.06647) | 2026 | 被试身份捷径及 1/f 成分诊断。 |
 | [Negative-Control Protocol](https://arxiv.org/abs/2607.24519) | 2026 | 数据集身份、随机初始化与外部队列压力测试。 |
 | [EEG-FM-Audit](https://arxiv.org/abs/2605.26910) | 2026 | 公平调参、范式消融及生理探针。 |
@@ -108,6 +109,7 @@
 |---|---|---|
 | [EEG Decoding in Context](https://arxiv.org/html/2611.31171v1) | 2026 | 冻结上下文预测器利用有标签支持集；无需调参不等于无需标签。 |
 | [LEAD](https://arxiv.org/html/2502.01678v5) | 2025/26 | AD 专用预训练；同架构从头、冻结与微调，被试级评测。[简档](papers/2502.01678-lead.md) |
+| [Visual-evoked BCI / Zhou et al.](https://doi.org/10.34133/cbsystems.0746) | 2026 | 刺激依赖 BCI 的背景阅读；不等同于自发运动意图解码。[简档](papers/10.34133-cbsystems.0746-visual-evoked-bci.md) |
 | [ICU burst-suppression detection](https://arxiv.org/abs/2606.20074) | 2026 | 临床事件检测中的预训练模型正向例证；全量微调与冻结差异。 |
 
 ## 数据与基线
@@ -138,6 +140,7 @@
 | 论文 | 年份 | 讨论关注点 |
 |---|---|---|
 | [SeeEEG](https://arxiv.org/abs/2611.17031) | 2026 | 冻结 DINOv3 + 可训练显示前端和分类头；检验视觉特征竞争力。[简档](papers/2611.17031-seeeeg.md) |
+| [Strong EEG Decoding without EEG-Specific Pretraining (Temporal folding)](https://arxiv.org/html/2612.03068v1) | 2026 | 新研究候选：可逆重排、全量视觉模型微调及布局/随机权重对照。[简档](papers/2612.03068-vision-temporal-folding.md) |
 | [Leveraging Generic Time Series Foundation Models for EEG Classification (Mantis)](https://arxiv.org/html/2510.27522) | 2025 | 新增探索性阅读候选：比较通用/合成预训练与 EEG 专用模型；采用全量适配，不是冻结迁移证据。 |
 
 这些工作并非因结果领先而入选，而是它们改变问题的问法：真正需要 EEG 特定的时空归纳偏置、数据和目标函数的环节在哪里？参见 [专用预训练证据地图](notes/domain-pretraining.md)。
@@ -148,4 +151,4 @@
 - **理解基模为什么有效或失效**：Promises & Perils → Controlled Evaluation → Probing Spatial and Spectral Grounding → Identity Trap / Negative-Control Protocol。围绕预训练目标、表征、读出和混杂组织证据。
 - **判断实际收益**：NeuroAtlas → EEG Decoding in Context → ICU burst-suppression detection。对比适配预算、强基线及真实任务的正反证据。
 - **构建异构输入**：REVE → HEAR → LUNA → CSBrain → BrainOmni → FoME / BrainWave。区分空间拓扑、传感器与信号模态。
-- **探索性路线**：SeeEEG → NeuroAtlas → Mantis；再参考 H-Net、I-JEPA、data2vec、SplitJEPA。比较问题和证据，不把跨领域类比当成结论。
+- **探索性路线**：SeeEEG → Temporal folding → NeuroAtlas → Mantis；再参考 H-Net、I-JEPA、data2vec、SplitJEPA。比较问题和证据，不把跨领域类比当成结论。
