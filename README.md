@@ -2,7 +2,7 @@
 
 以实际讨论过的公开论文为起点，兼收少量具有启发性的跨领域研究。以问题组织证据，而不是以论文数量衡量进展。保留事实、原文与证据边界，帮助读者独立判断；不预设研究路线或结论。
 
-**更新：2026-12-05。** 初始索引收录于 2026-11-30。 历史对话仍在分批回溯，未完成全量覆盖；条目按原始论文或正式发表入口去重。年份带 `/` 表示预印本与发表时间可能不同，未确认发表状态的以链接版本为准。
+**更新：2026-12-06。** 初始索引收录于 2026-11-30。 历史对话仍在分批回溯，未完成全量覆盖；条目按原始论文或正式发表入口去重。年份带 `/` 表示预印本与发表时间可能不同，未确认发表状态的以链接版本为准。
 
 - [给研究 Agent 的入口与阅读规则](AGENTS.md)
 - [主题研究笔记](notes/research-questions.md)
@@ -20,9 +20,9 @@
 | 怎样处理各异的电极、数据和布局？ | [空间与读出](notes/research-questions.md#2-eeg-的空间频率和读出)、[数据准入](notes/research-questions.md#8-数据准入通道和预处理) | REVE、HEAR、ZUNA、LUNA、CSBrain、EEGDash |
 | 更大数据是否真的带来收益？ | [缩放与效率](notes/research-questions.md#3-数据规模数据效率与模型规模) | LaBraM at Scale、EEG-DLite |
 | 通用视觉或时序模型能否替代 EEG 专用模型？ | [证据地图](notes/domain-pretraining.md) | SeeEEG、Temporal folding、Mantis、NeuroAtlas |
-| 怎样把 EEG 与语义或其他传感器连接？ | [EEG 与语言](notes/research-questions.md#5-eeg-与语言)、[异构传感器](notes/research-questions.md#7-异构传感器之间能否共享表征) | NeuroLM、EEG-Video-R1、EEG-CLIP、BrainOmni、FoME |
+| 怎样把 EEG 与语义或其他传感器连接？ | [EEG 与语言](notes/research-questions.md#5-eeg-与语言)、[异构传感器](notes/research-questions.md#7-异构传感器之间能否共享表征) | NeuroLM、EEG-Video-R1、EEG-CLIP、BrainOmni、FoME、M2S、CMCRD |
 
-**档案覆盖：68 篇索引，1 篇深读档案、17 篇简档。** 下方有“深读笔记”链接的条目已核对主要论证，尚无档案链接的条目为索引（非全文审查）。“简档”已核对关键正文及数值，尚未完整核查附录和复现细节。
+**档案覆盖：70 篇索引，1 篇深读档案、21 篇简档。** 下方有“深读笔记”链接的条目已核对主要论证，尚无档案链接的条目为索引（非全文审查）。“简档”已核对关键正文及数值，尚未完整核查附录和复现细节。
 
 ## 基础模型：如何处理异构信号？
 
@@ -32,9 +32,9 @@
 | [BIOT](https://proceedings.neurips.cc/paper_files/paper/2023/hash/f6b30f3e2dd9cb53bbf2024402d02295-Abstract.html) | 2023 | 异构生理信号统一建模；跨数据集训练。 |
 | [LaBraM](https://arxiv.org/abs/2405.18765) | 2024 | 离散神经频谱 tokenizer 提供掩码预测目标；下游直接接收波形片段。 [简档](papers/2405.18765-labram.md) |
 | [CodeBrain](https://arxiv.org/abs/2506.09110) | 2025/26 | 时频双词表与多尺度状态空间骨干；Tokenizer 20 epoch，不是同条件短训对照。[简档](papers/2506.09110-codebrain.md) |
-| [EEGPT](https://proceedings.neurips.cc/paper_files/paper/2024/hash/4540d267eeec4e5dbd9dae9448f0b739-Abstract-Conference.html) | 2024 | 时空 EEG 表征及预测学习；关注冻结特征与适配。 |
+| [EEGPT](https://proceedings.neurips.cc/paper_files/paper/2024/hash/4540d267eeec4e5dbd9dae9448f0b739-Abstract-Conference.html) | 2024 | 掩码潜表征对齐与波形重建；冻结读出含任务适配。[简档](papers/10.52202-079017-1239-eegpt.md) |
 | [EEG2Rep](https://arxiv.org/abs/2402.17772) | 2024 | 信息性掩码与潜空间预测；不只是波形重建。 |
-| [CBraMod](https://arxiv.org/abs/2412.07236) | 2025 | 交叉时空注意力；任务间迁移与强基线。 |
+| [CBraMod](https://arxiv.org/abs/2412.07236) | 2025 | 交叉时空注意力；清洗、从头、冻结和全量微调对照。[简档](papers/2412.07236-cbramod.md) |
 | [REVE](https://arxiv.org/abs/2510.21585) | 2025 | 连续空间和时间位置编码，异构布局。 [简档](papers/2510.21585-reve.md) |
 | [HEAR](https://arxiv.org/html/2510.12515v1) | 2025 | 电极字典与坐标引导注意力；跨布局零样本（任务微调后）。[简档](papers/2510.12515-hear.md) |
 | [ZUNA](https://arxiv.org/abs/2602.18478) | 2026 | 坐标条件扩散自编码器；跨布局通道插补不是实测信号。[简档](papers/2602.18478-zuna.md) |
@@ -69,6 +69,8 @@
 | [USEA](https://pubmed.ncbi.nlm.nih.gov/42673935/) | 2026 | 异构 EEG 的半监督语言对齐。 |
 | [LEGEND](https://papers.miccai.org/miccai-2026/0579-Paper3568.html) | 2026 | 语言指令对齐及潜变量流匹配去噪。 |
 | [CLEF](https://arxiv.org/abs/2605.10817) | 2026 | 全程 EEG 频谱与临床报告/电子病历对齐。 |
+| [M2S](https://doi.org/10.1609/AAAI.V39I2.32134) | 2025 | 配对无标签预训练与跨模态分类器迁移；被试内影片情绪实验。[简档](papers/10.1609-aaai.v39i2.32134-m2s.md) |
+| [CMCRD](https://arxiv.org/abs/2504.09221) | 2025/26 | 补充研究：有标签跨模态蒸馏、单模态推理与决策融合对照。[简档](papers/2504.09221-cmcrd.md) |
 | [MORGOTH](https://doi.org/10.1016/j.landig.2026.101039) | 2026 | 多中心临床 EEG 解读，不能外推为消费场景性能。 |
 
 ## 基准评测与规模扩展

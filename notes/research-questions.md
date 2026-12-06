@@ -10,6 +10,7 @@
 
 ## 2. EEG 的空间、频率和读出
 - [Probing Spatial and Spectral Grounding 简档](../papers/2610.29367-spatial-spectral-grounding.md) 通过空间/频谱扰动研究表征。分类实验的线性读出评价不能直接等同于全量微调的能力。非线性读出可能揭示线性不可分的信息，但也可能自行学习任务特征。
+- [CBraMod 简档](../papers/2412.07236-cbramod.md)：网格 ACPE、并行时空注意力和时频输入；不等同物理位置不变。Appendix I 的联合时频输入增益有限，Appendix J 全量微调明显优于冻结。
 - [SeeEEG](https://arxiv.org/abs/2611.17031) 以冻结 DINOv3 加任务可训练的显示前端与分类头，论文中八项平衡准确率领先冻结 EEG 基模；不足以证明固定视图的零样本迁移或所有微调协议更优。关注参考方式、视觉 patch 与时间/导联对齐。
 - [HEAR 简档](../papers/2510.12515-hear.md)：同任务跨布局微调后推理，BCI-IV-2B 的双向布局对照；全局字典 1,132 个身份仍需可靠坐标来源。
 - [ZUNA 简档](../papers/2602.18478-zuna.md)：坐标条件通道插补优于球面样条，尤其高 dropout；重建误差与实际下游迁移是不同证据，生成导联不能等同于测量导联。
@@ -18,11 +19,13 @@
 
 ## 3. 数据规模、数据效率与模型规模
 - [LaBraM at Scale](https://arxiv.org/abs/2611.03165)：重点阅读 Figure 10 / Data Fraction 与各模型规模对比。数据池总时长与数据集构成同时变化的比较，不能视为只改变数据量的因果实验；固定数据池抽样更接近受控比较。
+- [CBraMod 简档](../papers/2412.07236-cbramod.md)：TUEG 原 27,062h 经筛选约 9,246h，Table 4 清洗预训练四项均值高于未清洗与从头训练；清洗同时改变数据量，不能直接推广到最优幅值阈值。
 - [EEG-DLite](https://arxiv.org/abs/2512.12210)：数据蒸馏提供效率研究入口。需监控难例、稀有任务和来源的覆盖。
 - 阅读问题：报告独立被试、来源、有效时长、重复和质量控制；不能以总小时数替代多样性。比较相同训练预算下的数据选择。
 
 ## 4. 表征目标与动态建模
 - [LaBraM](https://arxiv.org/abs/2405.18765)、[EEG2Rep](https://arxiv.org/abs/2402.17772)、[EEGPT](https://proceedings.neurips.cc/paper_files/paper/2024/hash/4540d267eeec4e5dbd9dae9448f0b739-Abstract-Conference.html)、[EEG-JEPA](https://arxiv.org/abs/2608.00114) 是离散目标与潜在预测路线的对照入口。
+- [EEGPT 简档](../papers/10.52202-079017-1239-eegpt.md)：Table 5 加潜表征对齐的模型在三项任务均优于仅重建，去掉目标归一化虽重建损失更低却损害下游；与 INCEPT 的全量微调证据互补。注意与同名自回归 EEGPT 区分。
 - [预训练目标实证比较简档](../papers/2612.04233-pretraining-objectives.md)：共享已训练 VQ 和骨干，MAE 在七项 LoRA 任务中六项最高；等骨干算力冻结对照仍呈任务差异，AR 更擅长未来频带功率预测、SLCL 更擅长身份检索。21/22 有正增益的目标-任务组合观察峰值在中间层；并非独立验证选层后的结果。共享 VQ 已融合完整窗口上下文，不属于严格因果原始 EEG 预测。
 - [INCEPT 简档](../papers/2608.24597-incept.md)：同一架构和 TUEG 语料、全量微调下，结合跨视图不变性与掩码目标有相对收益；不等于冻结表征或跨 session 证据。
 - [EEG-World 简档](../papers/2611.32825-eeg-world.md)：6s 历史预测 10s 频带功率，视频条件与个体校准可比较；历史线性对照、无校准 MSE 和跨设备的负结果限定证据。不是下游任务读出或真波形预测。
@@ -55,6 +58,7 @@
 ## 7. 异构传感器之间能否共享表征？
 - [FoME](https://arxiv.org/abs/2409.12454)、[BrainWave](https://arxiv.org/abs/2402.10251) 混合头皮和颅内信号。混合数据的总量不能直接视作头皮 EEG 预训练量；共同训练并不等于已经证明跨模态正迁移。
 - [BrainOmni](https://proceedings.neurips.cc/paper_files/paper/2025/hash/3aef4a18c2646b9d11d9ab4d9bec72c8-Abstract-Conference.html) 检验 EEG/MEG 的传感器感知 token 化；[CSBrain](https://arxiv.org/abs/2506.23075) 关注空间和时间多尺度。
+- [M2S 简档](../papers/10.1609-aaai.v39i2.32134-m2s.md) 使用配对无标签 EEG/眼动等预训练，冻结后跨模态转移分类器；成人影片诱发任务的被试内结果不能当新被试证据。 [CMCRD 简档](../papers/2504.09221-cmcrd.md) 使用有标签教师蒸馏，在持出被试的单模态分类有收益，但双模态融合总体更强。两者共同区分预训练共享表示、训练特权信息与部署融合；未证明跨图片/临床风险迁移。
 - 阅读问题：混合模态时，是否分别报告头皮 EEG、颅内 EEG、MEG 的数据量和下游收益？共享与独立编码、模态对齐、传感器布局变化应分开比较。
 
 ## 8. 数据准入、通道和预处理
