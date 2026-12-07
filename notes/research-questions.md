@@ -25,7 +25,9 @@
 
 ## 4. 表征目标与动态建模
 - [LaBraM](https://arxiv.org/abs/2405.18765)、[EEG2Rep](https://arxiv.org/abs/2402.17772)、[EEGPT](https://proceedings.neurips.cc/paper_files/paper/2024/hash/4540d267eeec4e5dbd9dae9448f0b739-Abstract-Conference.html)、[EEG-JEPA](https://arxiv.org/abs/2608.00114) 是离散目标与潜在预测路线的对照入口。
-- [EEGPT 简档](../papers/10.52202-079017-1239-eegpt.md)：Table 5 加潜表征对齐的模型在三项任务均优于仅重建，去掉目标归一化虽重建损失更低却损害下游；与 INCEPT 的全量微调证据互补。注意与同名自回归 EEGPT 区分。
+- [EEGPT 简档](../papers/10.52202-079017-1239-eegpt.md)：Table 5 加潜表征对齐的模型在三项任务均优于仅重建，去掉目标归一化虽重建损失更低却损害下游；与 INCEPT 的全量微调证据互补。注意与 [BrainGPT（旧名 EEGPT）](../papers/2410.19779-braingpt.md) 区分。
+- [EEG-JEPA 简档](../papers/2608.00114-eeg-jepa.md)：Table 6 从同骨干波形重建 40.49% 到结构化潜预测 50.42%（冻结 MLP 宏 BA），多层预测增量较大；另25轮多源继续训练后52.94%，非纯目标消融。
+- [BrainGPT 简档](../papers/2410.19779-braingpt.md)：L2 AR 相对 MAE 在五任务族平均均有增益，但相邻窗口重叠87.5%，不等于真正未来信号预测；空间图在有标签下游共同训练。与 Mantis 的逐通道架构形成对照。
 - [预训练目标实证比较简档](../papers/2612.04233-pretraining-objectives.md)：共享已训练 VQ 和骨干，MAE 在七项 LoRA 任务中六项最高；等骨干算力冻结对照仍呈任务差异，AR 更擅长未来频带功率预测、SLCL 更擅长身份检索。21/22 有正增益的目标-任务组合观察峰值在中间层；并非独立验证选层后的结果。共享 VQ 已融合完整窗口上下文，不属于严格因果原始 EEG 预测。
 - [INCEPT 简档](../papers/2608.24597-incept.md)：同一架构和 TUEG 语料、全量微调下，结合跨视图不变性与掩码目标有相对收益；不等于冻结表征或跨 session 证据。
 - [EEG-World 简档](../papers/2611.32825-eeg-world.md)：6s 历史预测 10s 频带功率，视频条件与个体校准可比较；历史线性对照、无校准 MSE 和跨设备的负结果限定证据。不是下游任务读出或真波形预测。
