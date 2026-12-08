@@ -6,10 +6,12 @@
 - 更完整的正反证据、通用模型和适配方式比较见 [EEG 专用预训练的独特价值](domain-pretraining.md)。
 - [EEG-Arena](https://arxiv.org/abs/2609.32743) 对比同一架构的预训练与随机初始化，回答预训练本身的贡献。关注 Protocol II 的不同标注预算。
 - [EEG-FM-Compass](https://doi.org/10.1093/nsr/nwag466) 更直接研究跨被试与少样本场景，轻量专用模型仍是必要比较对象。两项证据并不矛盾：是否优于同架构从头训练，不等于是否优于不同架构专用模型。
+- [NeuroAtlas 简档](../papers/2605.14698-neuroatlas.md) Table 5 癫痫 LODO 下六模型事件级平均均低于目标域标签训练的随机 CBraMod 参照；不等同于预训练零重叠。睡眠的跨 epoch 读出能改变排名。
 - 阅读问题：分别比较冻结特征、轻量适配器和全量微调；以真实校准时间、标注量、GPU 时间和最终性能衡量成本。明确预训练数据是否与测试来源重叠。
 
 ## 2. EEG 的空间、频率和读出
 - [Probing Spatial and Spectral Grounding 简档](../papers/2610.29367-spatial-spectral-grounding.md) 通过空间/频谱扰动研究表征。分类实验的线性读出评价不能直接等同于全量微调的能力。非线性读出可能揭示线性不可分的信息，但也可能自行学习任务特征。
+- [DIVER-0 简档](../papers/2507.14141-diver-0.md)：通道置换等变的联合时空注意力；Table 2 FACED 优于同数据比例 CBraMod，PhysioNet-MI 消融不一致；Table 3 编码后还原顺序再分类，不等于未知坐标、参考方式与缺导联的泛化。
 - [CBraMod 简档](../papers/2412.07236-cbramod.md)：网格 ACPE、并行时空注意力和时频输入；不等同物理位置不变。Appendix I 的联合时频输入增益有限，Appendix J 全量微调明显优于冻结。
 - [SeeEEG](https://arxiv.org/abs/2611.17031) 以冻结 DINOv3 加任务可训练的显示前端与分类头，论文中八项平衡准确率领先冻结 EEG 基模；不足以证明固定视图的零样本迁移或所有微调协议更优。关注参考方式、视觉 patch 与时间/导联对齐。
 - [HEAR 简档](../papers/2510.12515-hear.md)：同任务跨布局微调后推理，BCI-IV-2B 的双向布局对照；全局字典 1,132 个身份仍需可靠坐标来源。
