@@ -9,7 +9,7 @@
 | 专用监督模型 | [EEGNet](https://pubmed.ncbi.nlm.nih.gov/29932424/)、[EEG Conformer](https://doi.org/10.1109/TNSRE.2022.3230250) | 强监督基线；在标注充足时是否仍有预训练增益 |
 | EEG 专用预训练 | [LaBraM](https://arxiv.org/abs/2405.18765)、[REVE](https://arxiv.org/abs/2510.21585)、[CBraMod](https://arxiv.org/abs/2412.07236) | 是否学习到普适生理表征，并降低新任务、被试和设备的适配成本 |
 | 通用预训练迁移 | [SeeEEG](https://arxiv.org/abs/2611.17031)、[可逆折叠](../papers/2612.03068-vision-temporal-folding.md)、[Mantis](../papers/2510.27522-mantis-eeg.md)、[NeuroAtlas](https://arxiv.org/html/2605.14698) | 既有视觉或通用时序表征是否已足够；哪些脑电特有结构需要额外建模 |
-| 任务时适配 | [EEG Decoding in Context](https://arxiv.org/html/2611.31171v1) | 无梯度更新的上下文预测，仍需有标签支持集；区分便捷适配与无标签泛化 |
+| 任务时适配 | [EEG Decoding in Context](../papers/2611.31171-eeg-decoding-in-context.md) | 无梯度更新的上下文预测，仍需有标签支持集；区分便捷适配与无标签泛化 |
 
 最后一种路线是独立的适配维度，可以与前面三种组合，不是相互排斥的预训练类型。
 
@@ -22,6 +22,7 @@
 - **专病预训练的适配证据。** [LEAD 简档](../papers/2502.01678-lead.md) Table 4：ADFTD 被试宏 F1 从头/冻结/微调 81.13/83.09/93.95%，CNBPM 60.36/54.95/65.67%；不是冻结均优于从头，亦非通用或前瞻临床验证。
 - **非 EEG 先验可能具有实际价值。** [SeeEEG 简档](../papers/2611.17031-seeeeg.md) Table 3 在固定 DINOv3 下，普通矩阵图平均 BA 55.8%，验证选临床导联 61.6%，完整方案 64.6%，每任务最佳 EEG FM 60.0%；说明渲染/导联不能与预训练贡献混为一谈。SeeEEG 冻结视觉骨干，但显示前端和分类头可训练，因此不能说完全无需适配。[Mantis 简档](../papers/2510.27522-mantis-eeg.md) 采用通用时序、真实数据和合成数据预训练，与 EEG 专用 CBraMod 在部分任务竞争；其真实数据预训练也包含少量 EEG，合成-only 是独立变体。其 motor imagery（运动想象）比较引用其他论文的基线，且采用全量适配。Table 2 的 SHU-MI 上 72.15 vs 69.88 是 AUC-PR（精确率-召回率曲线下面积），并非正文所说的 F1；AUROC 则 CBraMod 71.39、合成 Mantis 70.90。两通道睡眠真实预训练 8/8、合成 7/8 胜 CBraMod，但随机 Mantis 也有三项领先；比较不隔离骨干贡献。这不能推出 EEG 专用训练不必要，却使通用时序模型成为重要对照。
 - **可逆折叠补充视觉路线。** [Temporal folding 简档](../papers/2612.03068-vision-temporal-folding.md) Table 2 中每任务全量微调的 ConvNeXt-T 对已发表参考在 8/12 两主指标均高；同配方随机初始化对照在 33/36 selection metric、32/36 BA 上有增益；固定形状无损布局对照也有贡献。Appendix C 重跑和冻结线性评测表现各异，不能与 SeeEEG 的冻结骨干配任务前端直接比较。没有证明真实少样本或任意导联泛化。
+- **有标签上下文替代梯度适配。** [EEG Decoding in Context 简档](../papers/2611.31171-eeg-decoding-in-context.md) Table S3/S6：冻结 TabPFN-2.5 经支持集路由，十数据集平均 BA .6985（Raw .4788、CSBrain .6707）；对 CSBrain 五胜五负，差异不显著。支持量达数万 trial，非统一少样本测试；多数划分的被试独立性未核实。该结果不隔离通用模型的先验贡献，亦不同于冻结 EEG 特征加训练分类头。
 - **负对照不可缺失。** [Negative-Control Protocol](https://arxiv.org/abs/2607.24519)、[The Identity Trap](https://arxiv.org/abs/2606.06647)、[Controlled Evaluation](https://arxiv.org/abs/2610.32067) 共同提醒：模型可能学习数据集或被试身份，而不仅是生理状态。持出被试只是必要条件之一。数据集身份 AUROC 极高也不能单独证明具体混杂因素的因果作用。
 - **保留正向证据。** [ICU burst-suppression detection](https://arxiv.org/abs/2606.20074) 在特定临床事件检测中报告 REVE-base 事件 F1 为 0.868；完整微调优于冻结适配。这个结果说明不能因某些通用基准表现平庸就否定所有临床预训练价值，但也不能把单个窄任务外推至通用解码。
 

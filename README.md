@@ -2,7 +2,7 @@
 
 以实际讨论过的公开论文为起点，兼收少量具有启发性的跨领域研究。以问题组织证据，而不是以论文数量衡量进展。保留事实、原文与证据边界，帮助读者独立判断；不预设研究路线或结论。
 
-**更新：2026-12-08。** 初始索引收录于 2026-11-30。 历史对话仍在分批回溯，未完成全量覆盖；条目按原始论文或正式发表入口去重。年份带 `/` 表示预印本与发表时间可能不同，未确认发表状态的以链接版本为准。
+**更新：2026-12-09。** 初始索引收录于 2026-11-30。 历史对话仍在分批回溯，未完成全量覆盖；条目按原始论文或正式发表入口去重。年份带 `/` 表示预印本与发表时间可能不同，未确认发表状态的以链接版本为准。
 
 - [给研究 Agent 的入口与阅读规则](AGENTS.md)
 - [主题研究笔记](notes/research-questions.md)
@@ -22,7 +22,7 @@
 | 通用视觉或时序模型能否替代 EEG 专用模型？ | [证据地图](notes/domain-pretraining.md) | SeeEEG、Temporal folding、Mantis、NeuroAtlas |
 | 怎样把 EEG 与语义或其他传感器连接？ | [EEG 与语言](notes/research-questions.md#5-eeg-与语言)、[异构传感器](notes/research-questions.md#7-异构传感器之间能否共享表征) | NeuroLM、EEG-Video-R1、EEG-CLIP、BrainOmni、FoME、M2S、CMCRD |
 
-**档案覆盖：72 篇索引，1 篇深读档案、26 篇简档。** 下方有“深读笔记”链接的条目已核对主要论证，尚无档案链接的条目为索引（非全文审查）。“简档”已核对关键正文及数值，尚未完整核查附录和复现细节。
+**档案覆盖：73 篇索引，1 篇深读档案、28 篇简档。** 下方有“深读笔记”链接的条目已核对主要论证，尚无档案链接的条目为索引（非全文审查）。“简档”已核对关键正文及数值，尚未完整核查附录和复现细节。
 
 ## 基础模型：如何处理异构信号？
 
@@ -111,7 +111,8 @@
 
 | 论文 | 年份 | 讨论关注点 |
 |---|---|---|
-| [EEG Decoding in Context](https://arxiv.org/html/2611.31171v1) | 2026 | 冻结上下文预测器利用有标签支持集；无需调参不等于无需标签。 |
+| [EEG Decoding in Context](https://arxiv.org/html/2611.31171v1) | 2026 | 冻结通用表格预测器、支持集路由；平均 BA 与排名、标签预算须分开。[简档](papers/2611.31171-eeg-decoding-in-context.md) |
+| [From four electrodes to minutes-ahead forecasts](https://arxiv.org/html/2612.09130v1) | 2026 | 新研究候选：特定入睡预测竞赛、返回者个体适配和外部数据准入；非通用基模。[简档](papers/2612.09130-sleep-onset.md) |
 | [LEAD](https://arxiv.org/html/2502.01678v5) | 2025/26 | AD 专用预训练；同架构从头、冻结与微调，被试级评测。[简档](papers/2502.01678-lead.md) |
 | [Visual-evoked BCI / Zhou et al.](https://doi.org/10.34133/cbsystems.0746) | 2026 | 刺激依赖 BCI 的背景阅读；不等同于自发运动意图解码。[简档](papers/10.34133-cbsystems.0746-visual-evoked-bci.md) |
 | [ICU burst-suppression detection](https://arxiv.org/abs/2606.20074) | 2026 | 临床事件检测中的预训练模型正向例证；全量微调与冻结差异。 |
