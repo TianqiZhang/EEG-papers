@@ -8,6 +8,7 @@
 - [EEG-FM-Compass](https://doi.org/10.1093/nsr/nwag466) 更直接研究跨被试与少样本场景，轻量专用模型仍是必要比较对象。两项证据并不矛盾：是否优于同架构从头训练，不等于是否优于不同架构专用模型。
 - [NeuroAtlas 简档](../papers/2605.14698-neuroatlas.md) Table 5 癫痫 LODO 下六模型事件级平均均低于目标域标签训练的随机 CBraMod 参照；不等同于预训练零重叠。睡眠的跨 epoch 读出能改变排名。
 - [EEG Decoding in Context 简档](../papers/2611.31171-eeg-decoding-in-context.md)：冻结 TabPFN-2.5 与有标签支持集的表示路由，十数据集平均 BA .6985 对 Raw .4788、CSBrain .6707；对 CSBrain 5胜5负且差异不显著。无需梯度更新并非无需标签或少样本。
+- [UBM 简档](../papers/2026-universal-brain-model.md) Fig 3d：线性读出、冻结注意力读出、LoRA 与全微调结果和排名不同；LoRA 保留大部分综合分数，线性往往不足一半。不同任务与模型不可用固定比例外推。
 - 阅读问题：分别比较冻结特征、轻量适配器和全量微调；以真实校准时间、标注量、GPU 时间和最终性能衡量成本。明确预训练数据是否与测试来源重叠。
 
 ## 2. EEG 的空间、频率和读出
@@ -39,6 +40,7 @@
 - [ODEBrain](https://proceedings.iclr.cc/paper_files/paper/2026/hash/aebec8058f23a445353c83ede0e1ec48-Abstract-Conference.html) 从连续时间动态图建模脑状态；不能将特定疾病任务的结果外推为通用 EEG 状态预测。
 - [H-Net](https://arxiv.org/abs/2507.07955) 与 [SplitJEPA](https://arxiv.org/abs/2610.12349) 为跨领域方法。关注固定与动态分块、表征因子分解的对照，而非把跨领域性能直接外推到 EEG。
 - [Promises & Perils](https://arxiv.org/html/2611.37346v1) §4：在相同任务数据和骨干下，重建加标签监督大幅提高运动想象与 ERP 冻结读出（κ 0.074→0.367、0.005→0.277），但改为仅重建继续训练后降至 0.146、0.013；重建误差差异很小。持续联合监督亦非完全防止下降。论文还对比 JEPA 型目标和 LaBraM 离散预测，提示只更换预测空间未必解决目标错配。值得区分任务信息的获取、保持和读出；这不是对所有 JEPA 或多任务监督路线的有效性证明。
+- [NeuroRVQ 简档](../papers/2510.13068-neurorvq.md) Appendix H/K：同数据训练重建 MSE 1.071→.016；四个 EEG 任务同训练设置 BA 均提高，但量化容量、输入结构与目标同时改变。与 UBM 直接聚类目标并列，尚无同骨干等预算比较。
 - 阅读问题：目标预测波形、离散符号还是潜变量？改变信息粒度能否在相同实际计算量下提升跨来源下游表现？
 
 **离散 tokenizer 的训练时间与目标。** 对比实际配置，而不是把不同阶段的 epoch 混合：
@@ -48,6 +50,8 @@
 | [NeuroLM](../papers/2409.00101-neurolm.md) D.1 Table 7 | 约25,000 | 50 | 5e-5 | 512（另有文本） |
 | [CodeBrain](../papers/2506.09110-codebrain.md) J.1 Table 9 | 9,246 | 20 | 1e-4 | 256 |
 | [目标实证比较](../papers/2612.04233-pretraining-objectives.md) A Table 3 | 50,894（原记录） | 60 | 2e-5 | 400 |
+| [NeuroRVQ](../papers/2510.13068-neurorvq.md) C Table 6 | 总时长未报告 | 100 | 5e-5 | 256 |
+| [UBM](../papers/2026-universal-brain-model.md) Table S5 | 113,100（EEG 42,300） | 在线EMA前1,000步后冻结；非独立 tokenizer | 不适用 | 联合1024窗 |
 | [LaBraM at Scale](../papers/2611.03165-labram-at-scale.md) B.4 Table 8 | 25,067/49,628/79,910 | ep39/ep16/ep39 | 8e-4/2.4e-4/2.4e-4 | 2048/2048/6144 |
 
 原版公开代码对 LR 按全局 batch 缩放，官方命令推得 4e-4，未核实原论文实验实际 LR；Scale 表值明确已缩放。各论文的数据组成、目标、词表及采样曝光不一致；少于100 epoch 的有效 tokenizer 已存在，但缺少同原版语料与架构下等下游性能的训练日程消融。重建损失、code 利用率与最终解码性能分别是不同指标。
@@ -64,6 +68,7 @@
 
 ## 7. 异构传感器之间能否共享表征？
 - [FoME](https://arxiv.org/abs/2409.12454)、[BrainWave](https://arxiv.org/abs/2402.10251) 混合头皮和颅内信号。混合数据的总量不能直接视作头皮 EEG 预训练量；共同训练并不等于已经证明跨模态正迁移。
+- [UBM 简档](../papers/2026-universal-brain-model.md) Fig 4e：Base 90k 步联合对单设备分数差 EEG +0.5、MEG +2.9、iEEG +1.4、fMRI −0.3、fNIRS +0.7；仅 MEG/iEEG 95%区间排除0。单设备 batch 为联合1/5，非等总计算量、非两两归因。NeuroRVQ 各模态分别训练，不证明联合正迁移。
 - [BrainOmni](https://proceedings.neurips.cc/paper_files/paper/2025/hash/3aef4a18c2646b9d11d9ab4d9bec72c8-Abstract-Conference.html) 检验 EEG/MEG 的传感器感知 token 化；[CSBrain](https://arxiv.org/abs/2506.23075) 关注空间和时间多尺度。
 - [M2S 简档](../papers/10.1609-aaai.v39i2.32134-m2s.md) 使用配对无标签 EEG/眼动等预训练，冻结后跨模态转移分类器；成人影片诱发任务的被试内结果不能当新被试证据。 [CMCRD 简档](../papers/2504.09221-cmcrd.md) 使用有标签教师蒸馏，在持出被试的单模态分类有收益，但双模态融合总体更强。两者共同区分预训练共享表示、训练特权信息与部署融合；未证明跨图片/临床风险迁移。
 - 阅读问题：混合模态时，是否分别报告头皮 EEG、颅内 EEG、MEG 的数据量和下游收益？共享与独立编码、模态对齐、传感器布局变化应分开比较。

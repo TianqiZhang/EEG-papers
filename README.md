@@ -2,7 +2,7 @@
 
 以实际讨论过的公开论文为起点，兼收少量具有启发性的跨领域研究。以问题组织证据，而不是以论文数量衡量进展。保留事实、原文与证据边界，帮助读者独立判断；不预设研究路线或结论。
 
-**更新：2026-12-09。** 初始索引收录于 2026-11-30。 历史对话仍在分批回溯，未完成全量覆盖；条目按原始论文或正式发表入口去重。年份带 `/` 表示预印本与发表时间可能不同，未确认发表状态的以链接版本为准。
+**更新：2026-12-10。** 初始索引收录于 2026-11-30。 历史对话仍在分批回溯，未完成全量覆盖；条目按原始论文或正式发表入口去重。年份带 `/` 表示预印本与发表时间可能不同，未确认发表状态的以链接版本为准。
 
 - [给研究 Agent 的入口与阅读规则](AGENTS.md)
 - [主题研究笔记](notes/research-questions.md)
@@ -20,9 +20,9 @@
 | 怎样处理各异的电极、数据和布局？ | [空间与读出](notes/research-questions.md#2-eeg-的空间频率和读出)、[数据准入](notes/research-questions.md#8-数据准入通道和预处理) | REVE、HEAR、ZUNA、LUNA、CSBrain、EEGDash |
 | 更大数据是否真的带来收益？ | [缩放与效率](notes/research-questions.md#3-数据规模数据效率与模型规模) | LaBraM at Scale、EEG-DLite |
 | 通用视觉或时序模型能否替代 EEG 专用模型？ | [证据地图](notes/domain-pretraining.md) | SeeEEG、Temporal folding、Mantis、NeuroAtlas |
-| 怎样把 EEG 与语义或其他传感器连接？ | [EEG 与语言](notes/research-questions.md#5-eeg-与语言)、[异构传感器](notes/research-questions.md#7-异构传感器之间能否共享表征) | NeuroLM、EEG-Video-R1、EEG-CLIP、BrainOmni、FoME、M2S、CMCRD |
+| 怎样把 EEG 与语义或其他传感器连接？ | [EEG 与语言](notes/research-questions.md#5-eeg-与语言)、[异构传感器](notes/research-questions.md#7-异构传感器之间能否共享表征) | NeuroLM、EEG-Video-R1、EEG-CLIP、UBM、BrainOmni、FoME、M2S、CMCRD |
 
-**档案覆盖：73 篇索引，1 篇深读档案、28 篇简档。** 下方有“深读笔记”链接的条目已核对主要论证，尚无档案链接的条目为索引（非全文审查）。“简档”已核对关键正文及数值，尚未完整核查附录和复现细节。
+**档案覆盖：75 篇索引，1 篇深读档案、30 篇简档。** 下方有“深读笔记”链接的条目已核对主要论证，尚无档案链接的条目为索引（非全文审查）。“简档”已核对关键正文及数值，尚未完整核查附录和复现细节。
 
 ## 基础模型：如何处理异构信号？
 
@@ -31,6 +31,7 @@
 | [BENDR](https://arxiv.org/abs/2101.12037) | 2021 | 对比式自监督与 Transformer；观察跨数据集迁移。 |
 | [BIOT](https://proceedings.neurips.cc/paper_files/paper/2023/hash/f6b30f3e2dd9cb53bbf2024402d02295-Abstract.html) | 2023 | 异构生理信号统一建模；跨数据集训练。 |
 | [LaBraM](https://arxiv.org/abs/2405.18765) | 2024 | 离散神经频谱 tokenizer 提供掩码预测目标；下游直接接收波形片段。 [简档](papers/2405.18765-labram.md) |
+| [NeuroRVQ](https://arxiv.org/abs/2510.13068) | 2025/26 | 多尺度 RVQ、相位损失及同数据重训对照；独立模态模型。[简档](papers/2510.13068-neurorvq.md) |
 | [CodeBrain](https://arxiv.org/abs/2506.09110) | 2025/26 | 时频双词表与多尺度状态空间骨干；Tokenizer 20 epoch，不是同条件短训对照。[简档](papers/2506.09110-codebrain.md) |
 | [EEGPT](https://proceedings.neurips.cc/paper_files/paper/2024/hash/4540d267eeec4e5dbd9dae9448f0b739-Abstract-Conference.html) | 2024 | 掩码潜表征对齐与波形重建；冻结读出含任务适配。[简档](papers/10.52202-079017-1239-eegpt.md) |
 | [BrainGPT（旧名 EEGPT）](https://arxiv.org/abs/2410.19779) | 2024/25 | 单电极自回归、监督共享图；与 NeurIPS EEGPT 不同，重叠预测窗。[简档](papers/2410.19779-braingpt.md) |
@@ -46,6 +47,7 @@
 | [CSBrain](https://arxiv.org/abs/2506.23075) | 2025 | 跨尺度时空 token 化和稀疏注意力。 |
 | [FoME](https://arxiv.org/abs/2409.12454) | 2024/26 | 混合头皮与颅内信号预训练，验证跨模态迁移。 |
 | [BrainWave](https://arxiv.org/abs/2402.10251) | 2024 | 联合侵入与非侵入电信号；总时长不等于头皮 EEG 时长。 |
+| [Universal Brain Model (UBM)](https://github.com/facebookresearch/universal-brain/blob/main/paper/universal_brain_model.pdf) | 2026 | 五种神经信号共享骨干、直接 RVQ 目标；MEG/iEEG 联合增益显著，EEG 不显著。[简档](papers/2026-universal-brain-model.md) |
 | [BrainOmni](https://proceedings.neurips.cc/paper_files/paper/2025/hash/3aef4a18c2646b9d11d9ab4d9bec72c8-Abstract-Conference.html) | 2025 | EEG/MEG 传感器感知的统一 token 化。 |
 
 ## 潜在预测
