@@ -66,3 +66,5 @@
 
 
 2026-12-10 更新：收录 Universal Brain Model 与 NeuroRVQ，核对原始 PDF/版本、NeuralBench 主榜与 Base 消融、不同设备训练收益、码本训练和保真度证据。补充跨模态、适配方式及目标比较，区分独立模态训练、联合训练和同条件目标消融。独立评审进一步核对 NeuroRVQ 同源数据风险、任务头参数及全量微调边界、UBM 发布版本与参数口径。75 篇索引、1 深读、30 简档；历史回溯仍未完成。
+
+2026-12-11 更新：近期讨论核实 Qwen-SVG 技术报告入口与官方 CodeAudio 示例（跨领域简档，PDF 全文待核）；新增方法学 NERVE-ML 与真实三设备 EEG 比较（均为补充研究候选），将实例/被试/session/trial 分组和信号采样元数据与模型证据联系。独立评审核对 NERVE-ML Table 2、Qwen-SVG 官方说明；已核对 nm001302 全部19个 BA sidecar 的 SamplingFrequency。78 篇索引、1 深读、33 简档；历史回溯仍未完成。

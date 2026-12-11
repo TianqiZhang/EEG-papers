@@ -2,7 +2,7 @@
 
 以实际讨论过的公开论文为起点，兼收少量具有启发性的跨领域研究。以问题组织证据，而不是以论文数量衡量进展。保留事实、原文与证据边界，帮助读者独立判断；不预设研究路线或结论。
 
-**更新：2026-12-10。** 初始索引收录于 2026-11-30。 历史对话仍在分批回溯，未完成全量覆盖；条目按原始论文或正式发表入口去重。年份带 `/` 表示预印本与发表时间可能不同，未确认发表状态的以链接版本为准。
+**更新：2026-12-11。** 初始索引收录于 2026-11-30。 历史对话仍在分批回溯，未完成全量覆盖；条目按原始论文或正式发表入口去重。年份带 `/` 表示预印本与发表时间可能不同，未确认发表状态的以链接版本为准。
 
 - [给研究 Agent 的入口与阅读规则](AGENTS.md)
 - [主题研究笔记](notes/research-questions.md)
@@ -22,7 +22,7 @@
 | 通用视觉或时序模型能否替代 EEG 专用模型？ | [证据地图](notes/domain-pretraining.md) | SeeEEG、Temporal folding、Mantis、NeuroAtlas |
 | 怎样把 EEG 与语义或其他传感器连接？ | [EEG 与语言](notes/research-questions.md#5-eeg-与语言)、[异构传感器](notes/research-questions.md#7-异构传感器之间能否共享表征) | NeuroLM、EEG-Video-R1、EEG-CLIP、UBM、BrainOmni、FoME、M2S、CMCRD |
 
-**档案覆盖：75 篇索引，1 篇深读档案、30 篇简档。** 下方有“深读笔记”链接的条目已核对主要论证，尚无档案链接的条目为索引（非全文审查）。“简档”已核对关键正文及数值，尚未完整核查附录和复现细节。
+**档案覆盖：78 篇索引，1 篇深读档案、33 篇简档。** 下方有“深读笔记”链接的条目已核对主要论证，尚无档案链接的条目为索引（非全文审查）。“简档”已核对关键正文及数值或官方技术说明，尚未完整核查附录和复现细节；具体核查范围见各档案。
 
 ## 基础模型：如何处理异构信号？
 
@@ -105,6 +105,7 @@
 | [Probing Spatial and Spectral Grounding in EEG Foundation Models](https://arxiv.org/abs/2610.29367) | 2026 | 空间与频谱干预；分类实验的线性读出限制。[简档](papers/2610.29367-spatial-spectral-grounding.md) |
 | [The Identity Trap](https://arxiv.org/abs/2606.06647) | 2026 | 被试身份捷径及 1/f 成分诊断。 |
 | [Negative-Control Protocol](https://arxiv.org/abs/2607.24519) | 2026 | 数据集身份、随机初始化与外部队列压力测试。 |
+| [NERVE-ML](https://doi.org/10.1088/1741-2552/adbfbd) | 2025 | 验证方法候选：SEED-V 被试/session/trial 分组与随机标签负对照；非基模性能排名。[简档](papers/10.1088-1741-2552-adbfbd-nerve-ml.md) |
 | [EEG-FM-Audit](https://arxiv.org/abs/2605.26910) | 2026 | 公平调参、范式消融及生理探针。 |
 
 ## 适配与实际任务验证
@@ -125,6 +126,7 @@
 |---|---|---|
 | [EEG-DLite](https://arxiv.org/abs/2512.12210) | 2025/26 | 筛选异常及冗余样本，数据蒸馏。 |
 | [EEGDash](https://arxiv.org/abs/2606.16041) | 2026 | 公开神经生理数据平台；数据来源、标准化与可追溯性。 |
+| [Evaluating portable EEG](https://doi.org/10.7717/peerj.20416) | 2026 | 数据候选：同19人三设备分次采集，NEMAR nm001302；真实跨设备比较，非模型泛化验证。[简档](papers/10.7717-peerj.20416-portable-eeg.md) |
 | [HumanCOIN](https://arxiv.org/abs/2611.26434) | 2026 | 第一视角操作多模态数据；总时长不能直接视为 EEG 时长。 |
 | [EEGNet](https://pubmed.ncbi.nlm.nih.gov/29932424/) | 2018 | 轻量专用监督基线。 |
 | [Euclidean Alignment](https://arxiv.org/abs/1808.05464) | 2019/20 | 协方差对齐，跨被试迁移；注意测试域统计的使用边界。 |
@@ -136,6 +138,7 @@
 
 | 论文 | 年份 | 讨论关注点 |
 |---|---|---|
+| [Qwen-SVG](https://github.com/QwenLM/Qwen-SVG/blob/main/Qwen-SVG-tech-report.pdf) | 2026 | 跨领域技术报告：CodeAudio 基于 MDCT 的显式量化表达；不是 EEG 证据，全文待核。[简档](papers/2026-qwen-svg.md) |
 | [H-Net / Dynamic Chunking](https://arxiv.org/abs/2507.07955) | 2025/26 | 端到端学习动态分块；不直接证明 EEG 动态聚合收益。 |
 | [SplitJEPA](https://arxiv.org/abs/2610.12349) | 2026 | 分解不变与变化因素；跨领域启发，非 EEG 证据。 |
 | [LLaVA / Visual Instruction Tuning](https://arxiv.org/abs/2304.08485) | 2023 | 多模态投影和语言指令对齐；EEG-LLM 接口的类比。 |
@@ -155,7 +158,7 @@
 ## 阅读路径
 
 - **核心路线**：EEGNet / Conformer → LaBraM → EEGPT → REVE → EEG-Arena → LaBraM at Scale → Compass。掌握模型、数据和评价三条主线。
-- **理解基模为什么有效或失效**：Promises & Perils → Controlled Evaluation → Probing Spatial and Spectral Grounding → Identity Trap / Negative-Control Protocol。围绕预训练目标、表征、读出和混杂组织证据。
+- **理解基模为什么有效或失效**：Promises & Perils → Controlled Evaluation → Probing Spatial and Spectral Grounding → Identity Trap / Negative-Control Protocol → NERVE-ML。围绕预训练目标、表征、读出和混杂组织证据。
 - **判断实际收益**：NeuroAtlas → EEG Decoding in Context → ICU burst-suppression detection。对比适配预算、强基线及真实任务的正反证据。
-- **构建异构输入**：REVE → HEAR → LUNA → CSBrain → BrainOmni → FoME / BrainWave。区分空间拓扑、传感器与信号模态。
+- **构建异构输入**：REVE → HEAR → LUNA → CSBrain → BrainOmni → FoME / BrainWave；真实设备数据可参阅 Evaluating portable EEG。区分空间拓扑、传感器与信号模态。
 - **探索性路线**：SeeEEG → Temporal folding → NeuroAtlas → Mantis；再参考 H-Net、I-JEPA、data2vec、SplitJEPA。比较问题和证据，不把跨领域类比当成结论。

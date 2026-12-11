@@ -25,7 +25,7 @@
 - **可逆折叠补充视觉路线。** [Temporal folding 简档](../papers/2612.03068-vision-temporal-folding.md) Table 2 中每任务全量微调的 ConvNeXt-T 对已发表参考在 8/12 两主指标均高；同配方随机初始化对照在 33/36 selection metric、32/36 BA 上有增益；固定形状无损布局对照也有贡献。Appendix C 重跑和冻结线性评测表现各异，不能与 SeeEEG 的冻结骨干配任务前端直接比较。没有证明真实少样本或任意导联泛化。
 - **有标签上下文替代梯度适配。** [EEG Decoding in Context 简档](../papers/2611.31171-eeg-decoding-in-context.md) Table S3/S6：冻结 TabPFN-2.5 经支持集路由，十数据集平均 BA .6985（Raw .4788、CSBrain .6707）；对 CSBrain 五胜五负，差异不显著。支持量达数万 trial，非统一少样本测试；多数划分的被试独立性未核实。该结果不隔离通用模型的先验贡献，亦不同于冻结 EEG 特征加训练分类头。
 - **量化目标与重建保真度。** [NeuroRVQ](../papers/2510.13068-neurorvq.md) Appendix H/K 同数据及训练配方，重建 MSE 1.071→.016、Motor BA .570→.700，其他三项增益较小；容量、输入骨干和目标共同改变，因果归因需额外对照。PhysioNet Motor 同源下游录制排除未核实。UBM 以直接聚类离散码回避独立 tokenizer 训练，尚没有同条件比较。
-- **负对照不可缺失。** [Negative-Control Protocol](https://arxiv.org/abs/2607.24519)、[The Identity Trap](https://arxiv.org/abs/2606.06647)、[Controlled Evaluation](https://arxiv.org/abs/2610.32067) 共同提醒：模型可能学习数据集或被试身份，而不仅是生理状态。持出被试只是必要条件之一。数据集身份 AUROC 极高也不能单独证明具体混杂因素的因果作用。
+- **负对照不可缺失。** [Negative-Control Protocol](https://arxiv.org/abs/2607.24519)、[The Identity Trap](https://arxiv.org/abs/2606.06647)、[Controlled Evaluation](https://arxiv.org/abs/2610.32067) 共同提醒：模型可能学习数据集或被试身份，而不仅是生理状态。持出被试只是必要条件之一。[NERVE-ML](../papers/10.1088-1741-2552-adbfbd-nerve-ml.md) 的 SEED-V 案例在被试分组时随机 session 标签仍有 .384 准确率（机会 .20），提示实验流程共享也可成为预测线索。数据集身份 AUROC 极高也不能单独证明具体混杂因素的因果作用。
 - **保留正向证据。** [ICU burst-suppression detection](https://arxiv.org/abs/2606.20074) 在特定临床事件检测中报告 REVE-base 事件 F1 为 0.868；完整微调优于冻结适配。这个结果说明不能因某些通用基准表现平庸就否定所有临床预训练价值，但也不能把单个窄任务外推至通用解码。
 
 - **任务条件不同的长程视觉语言比较。** [EEG-Video-R1 简档](../papers/2611.38342-eeg-video-r1.md) 对带标签训练的整记录视频与窗口 EEG 表征比较；验证集选阈值聚合缩小发作任务差距。非独立的预训练类型对照。
