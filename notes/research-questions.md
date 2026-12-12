@@ -42,7 +42,8 @@
 - [H-Net](https://arxiv.org/abs/2507.07955) 与 [SplitJEPA](https://arxiv.org/abs/2610.12349) 为跨领域方法。关注固定与动态分块、表征因子分解的对照，而非把跨领域性能直接外推到 EEG。
 - [Promises & Perils](https://arxiv.org/html/2611.37346v1) §4：在相同任务数据和骨干下，重建加标签监督大幅提高运动想象与 ERP 冻结读出（κ 0.074→0.367、0.005→0.277），但改为仅重建继续训练后降至 0.146、0.013；重建误差差异很小。持续联合监督亦非完全防止下降。论文还对比 JEPA 型目标和 LaBraM 离散预测，提示只更换预测空间未必解决目标错配。值得区分任务信息的获取、保持和读出；这不是对所有 JEPA 或多任务监督路线的有效性证明。
 - [NeuroRVQ 简档](../papers/2510.13068-neurorvq.md) Appendix H/K：同数据训练重建 MSE 1.071→.016；四个 EEG 任务同训练设置 BA 均提高，但量化容量、输入结构与目标同时改变。与 UBM 直接聚类目标并列，尚无同骨干等预算比较。
-- [Qwen-SVG 技术报告入口](../papers/2026-qwen-svg.md)：CodeAudio 以基于 MDCT 的显式窗系数量化与背景能量表示作为生成代码，提供非学习式信号表达类比。官方示例无 EEG 实验，与 LaBraM/NeuroRVQ 学习量化、UBM 直接聚类的差异需区分表示与预测目标；全文待核，不推断下游收益。
+- [SpecBraM](../papers/2610.07484-specbram.md) 在同骨干、数据和步数下检验固定功率目标；睡眠冻结/少标签收益明显，警觉回归全量微调不占优。论文的逐 patch 目标消融说明睡眠收益不依赖相邻可见样本；不比较 VQ 或 MDCT。
+- [Qwen-SVG](../papers/2026-qwen-svg.md) 技术报告 §3.3 提供重叠变换、稀疏量化和信号合成的音频类比，不提供 EEG 证据。相比 [LaBraM](../papers/2405.18765-labram.md)、[UBM](../papers/2026-universal-brain-model.md) 或固定频带目标，问题在于目标保留什么信息、变换窗是否跨越掩码边界，而不仅是哪种变换。
 - 阅读问题：目标预测波形、离散符号还是潜变量？改变信息粒度能否在相同实际计算量下提升跨来源下游表现？
 
 **离散 tokenizer 的训练时间与目标。** 对比实际配置，而不是把不同阶段的 epoch 混合：
@@ -74,6 +75,7 @@
 - [UBM 简档](../papers/2026-universal-brain-model.md) Fig 4e：Base 90k 步联合对单设备分数差 EEG +0.5、MEG +2.9、iEEG +1.4、fMRI −0.3、fNIRS +0.7；仅 MEG/iEEG 95%区间排除0。单设备 batch 为联合1/5，非等总计算量、非两两归因。NeuroRVQ 各模态分别训练，不证明联合正迁移。
 - [BrainOmni](https://proceedings.neurips.cc/paper_files/paper/2025/hash/3aef4a18c2646b9d11d9ab4d9bec72c8-Abstract-Conference.html) 检验 EEG/MEG 的传感器感知 token 化；[CSBrain](https://arxiv.org/abs/2506.23075) 关注空间和时间多尺度。
 - [M2S 简档](../papers/10.1609-aaai.v39i2.32134-m2s.md) 使用配对无标签 EEG/眼动等预训练，冻结后跨模态转移分类器；成人影片诱发任务的被试内结果不能当新被试证据。 [CMCRD 简档](../papers/2504.09221-cmcrd.md) 使用有标签教师蒸馏，在持出被试的单模态分类有收益，但双模态融合总体更强。两者共同区分预训练共享表示、训练特权信息与部署融合；未证明跨图片/临床风险迁移。
+- [GRACD](../papers/10.1007-s44443-026-01477-w-gracd.md) 提供眼动分组、不加 EEG 的强基线，以及均匀和门控蒸馏。SEED-IV/V 是新被试、原刺激语料；性能差异不识别哪类知识或个体配对产生收益。
 - 阅读问题：混合模态时，是否分别报告头皮 EEG、颅内 EEG、MEG 的数据量和下游收益？共享与独立编码、模态对齐、传感器布局变化应分开比较。
 
 ## 8. 数据准入、通道和预处理

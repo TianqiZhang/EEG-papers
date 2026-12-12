@@ -2,7 +2,7 @@
 
 以实际讨论过的公开论文为起点，兼收少量具有启发性的跨领域研究。以问题组织证据，而不是以论文数量衡量进展。保留事实、原文与证据边界，帮助读者独立判断；不预设研究路线或结论。
 
-**更新：2026-12-11。** 初始索引收录于 2026-11-30。 历史对话仍在分批回溯，未完成全量覆盖；条目按原始论文或正式发表入口去重。年份带 `/` 表示预印本与发表时间可能不同，未确认发表状态的以链接版本为准。
+**更新：2026-12-12。** 初始索引收录于 2026-11-30。 历史对话仍在分批回溯，未完成全量覆盖；条目按原始论文或正式发表入口去重。年份带 `/` 表示预印本与发表时间可能不同，未确认发表状态的以链接版本为准。
 
 - [给研究 Agent 的入口与阅读规则](AGENTS.md)
 - [主题研究笔记](notes/research-questions.md)
@@ -16,13 +16,13 @@
 | 想回答的问题 | 主题入口 | 优先论文 |
 |---|---|---|
 | EEG 专用预训练是否真的有价值？ | [证据地图](notes/domain-pretraining.md) | Promises & Perils、NeuroAtlas、EEG-Arena |
-| 怎样改进目标函数与信息组织？ | [表征目标](notes/research-questions.md#4-表征目标与动态建模) | LaBraM、预训练目标实证比较、EEG-JEPA、EEG-World、Promises & Perils |
+| 怎样改进目标函数与信息组织？ | [表征目标](notes/research-questions.md#4-表征目标与动态建模) | LaBraM、SpecBraM、预训练目标实证比较、EEG-JEPA、EEG-World、Promises & Perils |
 | 怎样处理各异的电极、数据和布局？ | [空间与读出](notes/research-questions.md#2-eeg-的空间频率和读出)、[数据准入](notes/research-questions.md#8-数据准入通道和预处理) | REVE、HEAR、ZUNA、LUNA、CSBrain、EEGDash |
 | 更大数据是否真的带来收益？ | [缩放与效率](notes/research-questions.md#3-数据规模数据效率与模型规模) | LaBraM at Scale、EEG-DLite |
 | 通用视觉或时序模型能否替代 EEG 专用模型？ | [证据地图](notes/domain-pretraining.md) | SeeEEG、Temporal folding、Mantis、NeuroAtlas |
-| 怎样把 EEG 与语义或其他传感器连接？ | [EEG 与语言](notes/research-questions.md#5-eeg-与语言)、[异构传感器](notes/research-questions.md#7-异构传感器之间能否共享表征) | NeuroLM、EEG-Video-R1、EEG-CLIP、UBM、BrainOmni、FoME、M2S、CMCRD |
+| 怎样把 EEG 与语义或其他传感器连接？ | [EEG 与语言](notes/research-questions.md#5-eeg-与语言)、[异构传感器](notes/research-questions.md#7-异构传感器之间能否共享表征) | NeuroLM、EEG-Video-R1、EEG-CLIP、UBM、BrainOmni、FoME、M2S、CMCRD、GRACD |
 
-**档案覆盖：78 篇索引，1 篇深读档案、33 篇简档。** 下方有“深读笔记”链接的条目已核对主要论证，尚无档案链接的条目为索引（非全文审查）。“简档”已核对关键正文及数值或官方技术说明，尚未完整核查附录和复现细节；具体核查范围见各档案。
+**档案覆盖：80 篇索引，1 篇深读档案、35 篇简档。** 下方有“深读笔记”链接的条目已核对主要论证，尚无档案链接的条目为索引（非全文审查）。“简档”已核对关键正文及数值或官方技术说明，尚未完整核查附录和复现细节；具体核查范围见各档案。
 
 ## 基础模型：如何处理异构信号？
 
@@ -75,6 +75,7 @@
 | [CLEF](https://arxiv.org/abs/2605.10817) | 2026 | 全程 EEG 频谱与临床报告/电子病历对齐。 |
 | [M2S](https://doi.org/10.1609/AAAI.V39I2.32134) | 2025 | 配对无标签预训练与跨模态分类器迁移；被试内影片情绪实验。[简档](papers/10.1609-aaai.v39i2.32134-m2s.md) |
 | [CMCRD](https://arxiv.org/abs/2504.09221) | 2025/26 | 补充研究：有标签跨模态蒸馏、单模态推理与决策融合对照。[简档](papers/2504.09221-cmcrd.md) |
+| [GRACD](https://doi.org/10.1007/s44443-026-01477-w) | 2026 | EEG 教师蒸馏、分组眼动单独推理；消融拆分分组、蒸馏和门控。[简档](papers/10.1007-s44443-026-01477-w-gracd.md) |
 | [MORGOTH](https://doi.org/10.1016/j.landig.2026.101039) | 2026 | 多中心临床 EEG 解读，不能外推为消费场景性能。 |
 
 ## 基准评测与规模扩展
@@ -100,6 +101,7 @@
 |---|---|---|
 | [Promises & Perils of EEG Foundation Models: On the Role of Pretraining](https://arxiv.org/html/2611.37346v1) | 2026 | 对照随机权重、经典特征、频谱替代信号及监督目标；诊断预训练目标与下游任务错配。[深读笔记](papers/2611.37346-promises-perils.md) |
 | [An Empirical Comparison of Pretraining Objectives](https://arxiv.org/html/2612.04233v1) | 2026 | 新研究候选：共享 VQ 与骨干的目标比较、等算力与中间层证据。[简档](papers/2612.04233-pretraining-objectives.md) |
+| [SpecBraM](https://arxiv.org/html/2610.07484v1) | 2026 | 固定窄带功率 vs 同架构波形重建；睡眠少标签收益和警觉回归反例。[简档](papers/2610.07484-specbram.md) |
 | [Controlled Evaluation of EEG Foundation Models](https://arxiv.org/abs/2610.32067) | 2026 | 随机初始化、频带功率及验证集选择的 probe。 |
 | [What Do EEG Foundation Models Capture from Human Brain Signals?](https://arxiv.org/abs/2605.11410) | 2026 | 表征实际包含的信息及潜在混杂。 |
 | [Probing Spatial and Spectral Grounding in EEG Foundation Models](https://arxiv.org/abs/2610.29367) | 2026 | 空间与频谱干预；分类实验的线性读出限制。[简档](papers/2610.29367-spatial-spectral-grounding.md) |
@@ -138,7 +140,7 @@
 
 | 论文 | 年份 | 讨论关注点 |
 |---|---|---|
-| [Qwen-SVG](https://github.com/QwenLM/Qwen-SVG/blob/main/Qwen-SVG-tech-report.pdf) | 2026 | 跨领域技术报告：CodeAudio 基于 MDCT 的显式量化表达；不是 EEG 证据，全文待核。[简档](papers/2026-qwen-svg.md) |
+| [Qwen-SVG](https://arxiv.org/html/2612.15631v1) | 2026 | 跨领域技术报告：CodeAudio 基于 MDCT 的显式量化表达；不是 EEG 证据，已核对技术报告 §3.3。[简档](papers/2026-qwen-svg.md) |
 | [H-Net / Dynamic Chunking](https://arxiv.org/abs/2507.07955) | 2025/26 | 端到端学习动态分块；不直接证明 EEG 动态聚合收益。 |
 | [SplitJEPA](https://arxiv.org/abs/2610.12349) | 2026 | 分解不变与变化因素；跨领域启发，非 EEG 证据。 |
 | [LLaVA / Visual Instruction Tuning](https://arxiv.org/abs/2304.08485) | 2023 | 多模态投影和语言指令对齐；EEG-LLM 接口的类比。 |
